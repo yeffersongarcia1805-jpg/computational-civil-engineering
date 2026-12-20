@@ -1,0 +1,3 @@
+TrazaCAD: planos desde código
+TrazaCAD arma un plano a partir de unas pocas medidas: escribe el script de comandos para el programa de dibujo y lo dibuja paso a paso, con ejes, columnas, vigas y cotas.
+family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600

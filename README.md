@@ -5,7 +5,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f)](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/)
 ![three.js r128](https://img.shields.io/badge/three.js-r128-049ef4)
 ![No frameworks](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20frameworks-f7df1e)
-![Language](https://img.shields.io/badge/UI-English-lightgrey)
+![Language](https://img.shields.io/badge/UI-English%20%7C%20Espa%C3%B1ol-lightgrey)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Interactive tools that show how civil engineering calculations work: seismic design, gravity water lines and CAD automation.
@@ -106,17 +106,24 @@ cd computational-civil-engineering
 
 Then open `docs/index.html` in your browser. You need an internet connection for three.js and the fonts.
 
-To rebuild a page after editing its source, from `src/`:
+Every page works in English and Spanish. Use the **ES / EN** button at the top to switch; the page remembers your choice while the tab is open, and `#lang=es` or `#lang=en` at the end of the address opens a language directly.
+
+To rebuild a page after editing its source, run these from `src/`:
 
 ```bash
-./build.sh espectrolab   # writes dist/espectrolab/index.html
+bash build.sh espectrolab                 # English: dist/espectrolab/index.html
+(cd es && bash build.sh espectrolab)      # Spanish: es/dist/espectrolab/index.html
+python3 combine.py dist/espectrolab/index.html es/dist/espectrolab/index.html ../docs/espectrolab/index.html 'href="../"'
 ```
+
+`combine.py` joins the English and Spanish builds into one page with the language button.
 
 ## Project structure
 
 ```
 docs/      published pages (GitHub Pages serves this folder)
-src/       source for each page: HTML, CSS and JavaScript, plus build.sh
+src/       source for each page in English: HTML, CSS and JavaScript, plus build.sh and combine.py
+src/es/    Spanish text and scripts for the same pages
 capturas/  images used in this README
 ```
 
