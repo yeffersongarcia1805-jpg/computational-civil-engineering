@@ -1,12 +1,12 @@
-### Ingeniería Civil Computacional
+### Hi, I'm Yefferson
 
-Estudiante de **Ingeniería Civil** en Arequipa, Perú. Desarrollo herramientas interactivas para el análisis sísmico, la hidráulica y la automatización de planos.
+Civil engineering student in Arequipa, Peru. I build interactive tools to understand and calculate better: seismic design, hydraulics and drawing automation.
 
-**Proyectos destacados**
+**Featured projects**
 
-- **[EspectroLab](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/espectrolab/)**: espectro sísmico de la Norma E.030 con una ciudad 3D que responde al sismo.
-- **[HidroPerfil](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/hidroperfil/)**: línea de agua por gravedad con Hazen-Williams, de la captación al pueblo.
-- **[YeffAI](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/yeffai/)**: un centro que reparte trabajo entre varias IA.
-- **[TrazaCAD](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/trazacad/)**: planos de AutoCAD generados desde un script.
+- **[EspectroLab](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/espectrolab/)**: Peru's E.030 seismic design spectrum, with a 3D city that responds to an earthquake.
+- **[HidroPerfil](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/)**: a gravity water line with Hazen-Williams, from the spring intake to the village.
+- **[TrazaCAD](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trazacad/)**: AutoCAD drawings generated from a script.
+- **[YeffAI](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/yeffai/)**: a hub that splits work between several AI agents.
 
-**Herramientas:** JavaScript · three.js · Python · AutoCAD · HP Prime (PPL) · Excel
+**Tools:** JavaScript · three.js · Python · AutoCAD · HP Prime (PPL) · Excel

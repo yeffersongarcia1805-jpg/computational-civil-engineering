@@ -1,109 +1,147 @@
-# Ingeniería Civil Computacional
+# Computational Civil Engineering
 
-Herramientas interactivas para el estudio y el cálculo en ingeniería civil. Cada una parte de un problema de la carrera, lo resuelve con un método de cálculo explícito y lo muestra en una simulación que se puede manipular.
+![Four interactive tools: a city during an earthquake, a water line in a valley, a CAD plotter and an AI hub](capturas/banner.jpg)
 
-**Sitio:** https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f)](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/)
+![three.js r128](https://img.shields.io/badge/three.js-r128-049ef4)
+![No frameworks](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20frameworks-f7df1e)
+![Language](https://img.shields.io/badge/UI-Spanish-lightgrey)
 
-| Herramienta | Área | Fundamento | Demo |
+Interactive tools that show how civil engineering calculations work: seismic design, gravity water lines and CAD automation.
+
+I'm a civil engineering student in Arequipa, Peru. These tools started as a way to understand my coursework better: each one takes a problem from class, solves it with an explicit method, and shows every step in a simulation you can play with.
+
+## Table of contents
+
+- [Projects](#projects)
+- [EspectroLab: seismic design spectrum](#espectrolab-seismic-design-spectrum)
+- [HidroPerfil: gravity water line](#hidroperfil-gravity-water-line)
+- [TrazaCAD: drawings from a script](#trazacad-drawings-from-a-script)
+- [YeffAI: coordinating AI agents](#yeffai-coordinating-ai-agents)
+- [Run it locally](#run-it-locally)
+- [Project structure](#project-structure)
+- [How it was built](#how-it-was-built)
+- [References](#references)
+- [Feedback](#feedback)
+- [License](#license)
+
+## Projects
+
+| Tool | Field | Based on | Demo |
 |---|---|---|---|
-| EspectroLab | Ingeniería sísmica | Norma E.030 (2018), dinámica de un grado de libertad | [abrir](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/espectrolab/) |
-| HidroPerfil | Hidráulica | Hazen-Williams, línea de energía, caudal de diseño rural | [abrir](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/hidroperfil/) |
-| TrazaCAD | Dibujo técnico | Dibujo paramétrico con scripts `.scr` de AutoCAD | [abrir](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/trazacad/) |
-| YeffAI | Computación aplicada | Reparto de tareas entre agentes de IA con revisión central | [abrir](https://yeffersongarcia1805-jpg.github.io/ingenieria-civil-computacional/yeffai/) |
+| **EspectroLab** | Seismic design | Peruvian code E.030 (2018), single-degree-of-freedom dynamics | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/espectrolab/) |
+| **HidroPerfil** | Hydraulics | Hazen-Williams, energy grade line, rural design flow | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/) |
+| **TrazaCAD** | Technical drawing | Parametric drawing with AutoCAD `.scr` scripts | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trazacad/) |
+| **YeffAI** | Applied computing | Splitting work between AI agents with a central review | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/yeffai/) |
 
-## Objetivo
+The pages are in Spanish for now.
 
-Convertir procedimientos que se suelen calcular a mano o en hojas de cálculo en herramientas que muestren de dónde sale cada resultado, para estudiar con más claridad y reducir errores de lectura de tablas y de cálculo.
+## EspectroLab: seismic design spectrum
 
----
+![A city in 3D during an earthquake](capturas/espectrolab-escena.jpg)
 
-## 1. EspectroLab: espectro de diseño sísmico
+**The problem.** The design spectrum in Peru's seismic code (E.030) combines several tables (Z, S, Tp, TL, U, R). It's easy to lose track of what each factor means and how it changes the force on a building.
 
-![Ciudad en 3D durante un sismo](capturas/espectrolab-escena.jpg)
+**What it does**
+- An earthquake reaches a 3D city. P and S waves travel from the epicenter, near or far, and buildings show damage that grows with the shaking.
+- Pick zone, soil, use and structural system, and the spectrum is drawn with the values from the code, including the minimum C/R ≥ 0.11.
+- Enter your building's floors and height to get its period, T = hn / CT, and watch it sway at that period.
+- Follow the base shear step by step, V = (Z·U·C·S / R)·P, and how it is split between floors with the exponent k (k = 1 when T ≤ 0.5 s, otherwise k = 0.75 + 0.5·T ≤ 2).
 
-**Problema.** El espectro de diseño de la E.030 combina varias tablas (Z, S, Tp, TL, U, R) y es fácil perder de vista qué representa cada factor y cómo cambia la fuerza sobre un edificio.
+![From weight to base shear](capturas/espectrolab-fuerza.jpg)
 
-**Fundamento.**
-- Aceleración espectral: Sa/g = Z·U·C·S / R, con el factor C en tres tramos según el periodo T frente a Tp y TL.
-- Mínimo de la norma: C/R ≥ 0.11.
-- Periodo fundamental aproximado: T = hn / CT (CT = 35, 45 o 60 según el sistema).
-- Cortante en la base: V = (Z·U·C·S / R)·P, repartida en altura con el exponente k (k = 1 si T ≤ 0.5 s; k = 0.75 + 0.5·T ≤ 2 en otro caso).
+**How it works.** A synthetic ground motion (Kanai-Tajimi filter) drives 64 single-degree-of-freedom oscillators, solved with Newmark's method and 5% damping, to build the response spectrum and compare it with the design one.
 
-**Implementación.** Un registro sintético de aceleración (filtro de Kanai-Tajimi) excita 64 osciladores de un grado de libertad, integrados con el método de Newmark y 5 % de amortiguamiento, para construir el espectro de respuesta y compararlo con el de diseño. La escena 3D desplaza el suelo según la distancia al epicentro (ondas P y S).
+**Scope.** Regular structures only (R = R0), no irregularities and no modal analysis. It's a learning tool. [Source code](src/espectrolab.js)
 
-![Del peso a la fuerza en la base](capturas/espectrolab-fuerza.jpg)
+## HidroPerfil: gravity water line
 
-**Alcance.** Estructura regular (R = R0), sin irregularidades ni análisis modal. Es una herramienta didáctica.
+![A valley with a spring intake, a pipeline, a reservoir and a village network](capturas/hidroperfil-escena.jpg)
 
-[Código](src/espectrolab.js)
+**The problem.** In a gravity water line, the energy grade line has to stay above the pipe along the whole route, with pressures and velocities inside the recommended ranges.
 
-## 2. HidroPerfil: línea de conducción por gravedad
+**What it does**
+- Follows the water from a hillside spring intake through the pipeline to the reservoir and the village network, all in 3D.
+- Computes friction losses with Hazen-Williams, hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87), with C = 150 for PVC.
+- Shows the pressure at each point, the energy grade line and whether the water gets there.
+- Lets you drag the terrain profile and compare commercial pipe sizes.
+- Estimates the design flow from the population, Qmd = 1.3·Qp, using reference rural water allowances (80, 90 or 100 L per person per day).
 
-![Valle con captación, línea de conducción, reservorio y red](capturas/hidroperfil-escena.jpg)
+![Profile simulator](capturas/hidroperfil-simulador.jpg)
 
-**Problema.** En una línea por gravedad hay que comprobar que la línea de energía quede sobre la tubería en todo el recorrido, con presiones y velocidades dentro de los rangos recomendados.
+**Scope.** Steady flow, no minor losses from fittings, sample data. [Source code](src/hidroperfil.js)
 
-**Fundamento.**
-- Pérdida por fricción (Hazen-Williams): hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87), con C = 150 para PVC.
-- Presión en cada punto: cota de la línea de energía menos cota del terreno.
-- Caudal de diseño: Qmd = K1·Qp, con K1 = 1.3 y dotaciones rurales referenciales (sierra 80, costa 90, selva 100 L/hab/día).
+## TrazaCAD: drawings from a script
 
-**Implementación.** Perfil de terreno editable, cálculo de la línea de energía punto por punto, comparación de diámetros comerciales y escena 3D del sistema completo: captación de ladera, conducción, reservorio, aducción y red.
+![An AI writes the script and a plotter draws the plan](capturas/trazacad-escena.jpg)
 
-![Simulador del perfil](capturas/hidroperfil-simulador.jpg)
+**The problem.** Drawing repetitive floor plans by hand (grid lines, columns, beams, dimensions) takes time and invites coordinate mistakes.
 
-**Alcance.** Flujo permanente, sin pérdidas locales ni accesorios. Datos de ejemplo.
+**What it does.** From the length, width and number of bays, TrazaCAD works out every coordinate and writes a `.scr` script. AutoCAD runs it line by line: it creates the layers, draws the grid, places the columns with `RECTANG` and `-ARRAY`, and adds the beams and the dimensions with `DIMLINEAR`.
 
-[Código](src/hidroperfil.js)
+![Drawing table](capturas/trazacad-mesa.jpg)
 
-## 3. TrazaCAD: planos generados desde un script
+**Scope.** Rectangular plans with equal bays. [Source code](src/trazacad.js)
 
-![La IA escribe el script y el trazador dibuja el plano](capturas/trazacad-escena.jpg)
+## YeffAI: coordinating AI agents
 
-**Problema.** Dibujar a mano plantas repetitivas (ejes, columnas, vigas, cotas) consume tiempo y produce errores de coordenadas.
+![Tasks split between agents and collected in a central workspace](capturas/yeffai-escena.jpg)
 
-**Fundamento.** Un archivo `.scr` es una secuencia de comandos que AutoCAD ejecuta en orden. A partir del largo, el ancho y el número de tramos se calculan todas las coordenadas (dibujo paramétrico), y el script crea las capas, los ejes, las columnas con `RECTANG` y `-ARRAY`, las vigas y las cotas con `DIMLINEAR`.
+**The problem.** Using several AI assistants separately means repeating the same context and running out of quota halfway through a task.
 
-![Mesa de dibujo](capturas/trazacad-mesa.jpg)
+**The idea.** A central agent splits the request into tasks and assigns each one by specialty and remaining quota. All agents share a common memory, and every result is reviewed before it's accepted.
 
-**Alcance.** Plantas rectangulares con tramos iguales.
+![Task routing simulator](capturas/yeffai-simulador.jpg)
 
-[Código](src/trazacad.js)
+This page shows the idea and a simulator. The code of the system itself stays private until its security review is done.
 
-## 4. YeffAI: coordinación de agentes de IA
+## Run it locally
 
-![Reparto de tareas y trabajo central](capturas/yeffai-escena.jpg)
+No installation or build step is needed.
 
-**Problema.** Usar varios asistentes de IA por separado obliga a repetir el contexto y agota las cuotas a mitad del trabajo.
+```bash
+git clone https://github.com/yeffersongarcia1805-jpg/computational-civil-engineering.git
+cd computational-civil-engineering
+```
 
-**Planteamiento.** Un agente central divide el pedido en tareas, las asigna según la especialidad y la cuota de cada agente, comparte una memoria común y revisa cada resultado antes de aprobarlo.
+Then open `docs/index.html` in your browser. You need an internet connection for three.js and the fonts.
 
-![Simulador de reparto](capturas/yeffai-simulador.jpg)
+To rebuild a page after editing its source, from `src/`:
 
-Esta página presenta el planteamiento y un simulador. El código del sistema se mantiene privado hasta cerrar su revisión de seguridad.
+```bash
+./build.sh espectrolab   # writes dist/espectrolab/index.html
+```
 
----
+## Project structure
 
-## Desarrollo
+```
+docs/      published pages (GitHub Pages serves this folder)
+src/       source for each page: HTML, CSS and JavaScript, plus build.sh
+capturas/  images used in this README
+```
 
-Las herramientas se desarrollaron con asistencia de inteligencia artificial. El planteamiento, los criterios de ingeniería y la validación de los resultados son del autor.
+## How it was built
 
-| Carpeta | Contenido |
-|---|---|
-| `docs/` | Páginas publicadas en GitHub Pages |
-| `src/` | Código fuente (HTML, CSS y JavaScript); `build.sh` arma cada página |
-| `capturas/` | Imágenes de este documento |
+Plain HTML, CSS and JavaScript, with three.js r128 for the 3D scenes and SVG and Canvas 2D for the charts. No frameworks.
 
-Tecnologías: JavaScript, three.js r128, SVG y Canvas 2D, sin frameworks.
+I built these tools with the help of AI assistants. The idea, the engineering criteria and the checking of results are mine.
 
-## Referencias
+## References
 
-- Ministerio de Vivienda, Construcción y Saneamiento (2018). *Norma Técnica E.030 Diseño Sismorresistente*. Reglamento Nacional de Edificaciones, Perú.
+- Ministerio de Vivienda, Construcción y Saneamiento (2018). *Norma Técnica E.030 Diseño Sismorresistente*. Reglamento Nacional de Edificaciones, Peru.
 - Ministerio de Vivienda, Construcción y Saneamiento (2018). *Norma Técnica de Diseño: Opciones Tecnológicas para Sistemas de Saneamiento en el Ámbito Rural* (R.M. 192-2018-VIVIENDA).
-- Newmark, N. M. (1959). A method of computation for structural dynamics. *Journal of the Engineering Mechanics Division, ASCE*, 85(3), 67-94.
+- Newmark, N. M. (1959). A method of computation for structural dynamics. *Journal of the Engineering Mechanics Division, ASCE*, 85(3), 67–94.
 - Chopra, A. K. *Dynamics of Structures: Theory and Applications to Earthquake Engineering*. Pearson.
-- Autodesk. Documentación de AutoCAD: archivos de script (`.scr`).
+- Autodesk. AutoCAD documentation: script files (`.scr`).
 
-## Aviso
+## Feedback
 
-Material didáctico con datos de ejemplo. Para un diseño real se debe verificar con la norma vigente y el criterio de un profesional.
+Found a mistake in a formula or a result? Please [open an issue](https://github.com/yeffersongarcia1805-jpg/computational-civil-engineering/issues). Corrections are very welcome.
+
+## License
+
+No license has been chosen yet, so all rights are reserved by default.
+
+---
+
+*Learning material with sample data. For a real design, always check against the current code and with a licensed engineer.*
