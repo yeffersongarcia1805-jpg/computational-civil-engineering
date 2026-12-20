@@ -6,6 +6,7 @@
 ![three.js r128](https://img.shields.io/badge/three.js-r128-049ef4)
 ![No frameworks](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20frameworks-f7df1e)
 ![Language](https://img.shields.io/badge/UI-English-lightgrey)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Interactive tools that show how civil engineering calculations work: seismic design, gravity water lines and CAD automation.
 
@@ -139,7 +140,7 @@ Found a mistake in a formula or a result? Please [open an issue](https://github.
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by default.
+[MIT](LICENSE) © 2026 Yefferson G. The tools are for learning: for a real design, always check the current codes.
 
 ---
 
