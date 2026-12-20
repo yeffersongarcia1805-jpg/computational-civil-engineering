@@ -1,0 +1,27 @@
+body{background:linear-gradient(#ffffff06 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+h1,h2{text-transform:uppercase;letter-spacing:.02em}
+.cad{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:14px;align-items:stretch}
+@media(max-width:1000px){.cad{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cad .dw{grid-column:1/-1;order:-1}}
+@media(max-width:640px){.cad{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:14px;align-content:start}
+.ctl label{display:grid;gap:4px;font:600 13px var(--fm);color:var(--mut)}
+.ctl label b{color:var(--ink);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;background:var(--panel2);border-radius:6px;padding:3px}
+.seg button{font:600 13px var(--fm);border:0;border-radius:4px;padding:7px 2px;background:none;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.dw{background:#071a33;border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+.dw svg{display:block;width:100%;height:auto}
+.dw .tb{position:absolute;right:8px;bottom:8px;font:500 11px var(--fm);color:#9fb6d6;border:1px solid #2c5a92;padding:6px 10px;background:#0a1d36cc}
+.scr{background:#06152a;border:1px solid var(--line);border-radius:var(--r);font:12.5px/1.65 var(--fm);color:#cfe3ff;overflow:auto;max-height:470px;padding:8px 0}
+.scr div{padding:0 12px;white-space:pre;transition:background .2s,color .2s;opacity:.55}
+.scr div.done{opacity:1}
+.scr div.on{background:#7dd3fc22;box-shadow:inset 3px 0 0 #7dd3fc;opacity:1}
+.scr .cm{color:#7f97b8}.scr .ly{color:#fbbf24}.scr .cmd{color:#7dd3fc}
+.layers{display:grid;gap:6px;margin-top:4px}
+.layers div{display:flex;align-items:center;gap:8px;font:500 12.5px var(--fm);color:var(--mut)}
+.layers i{width:14px;height:3px;border-radius:2px}
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:640px){.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cnt div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.cnt b{display:block;font:700 28px var(--fh);color:var(--acc)}
+.cnt span{font-size:13px;color:var(--mut)}

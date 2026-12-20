@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis apps hechas con IA</title>
+<meta name="claude:search" content="Portafolio de cuatro proyectos hechos con IA por un estudiante de ingeniería civil: EspectroLab (sismo en una ciudad 3D y espectro E.030), HidroPerfil (línea de agua por gravedad hacia un pueblo), YeffAI (centro que reparte trabajo entre varias IA) y TrazaCAD (planos de AutoCAD desde un script). Arriba, un cerebro 3D que representa a Claude reparte trabajo a cuatro computadoras. Cada proyecto tiene imagen, descripción y enlace a su página.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f0ec,#121417);--ink:light-dark(#191b1e,#ecebe7);--mut:light-dark(#5d6166,#a3a7ad);--panel:light-dark(#fff,#1c1f23);--line:light-dark(#d6d4ce,#33373d);--acc:#e4572e;--deep:#0d0f12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(24px,3.6vw,36px)}h3{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(ellipse at 70% 50%,#2a1a14 0,var(--deep) 60%);color:#f4f3ef;position:relative}
+.hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:8px;padding:28px 18px 10px}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#c3c6cb;margin:12px 0 0;max-width:44ch}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.who span{font-size:13px;border:1px solid #3a3f46;border-radius:999px;padding:4px 11px;color:#d4d6da}
+.who b{color:#ff8f6b;font-weight:600}
+#heroStage{height:clamp(320px,48vw,480px);position:relative;touch-action:pan-y}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:#8d939b}
+section.show{padding:36px 0 20px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh p{margin:0;color:var(--mut)}
+.car{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:stretch}
+@media(max-width:860px){.car{grid-template-columns:minmax(0,1fr)}}
+#carStage{height:clamp(300px,42vw,440px);border-radius:18px;background:radial-gradient(ellipse at 50% 35%,light-dark(#ffffff,#22262c) 0,light-dark(#e3e1db,#121417) 75%);position:relative;touch-action:pan-y;cursor:grab;outline:none}
+#carStage:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.num{font:800 14px Archivo,sans-serif;color:var(--acc);letter-spacing:.08em}
+.tag{font-size:18px;margin:0}
+.facts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:translateY(-1px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mut)}
+.chips .p{border-color:var(--acc);color:var(--acc)}
+.more{display:inline-flex;align-self:flex-start;font:600 15px Inter,sans-serif;background:var(--acc);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px}
+.more:hover{filter:brightness(1.08)}
+.tools{padding:46px 0 10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tool{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.tool::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.tool:hover{transform:translateY(-4px);border-color:var(--c)}
+.tool .k{font:800 12px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.tool h3{margin:0;font:800 22px Archivo,sans-serif}
+.tool p{margin:0;color:var(--mut);font-size:15px}
+.tool .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--c)}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.nav{display:flex;align-items:center;gap:10px;margin-top:14px}
+.nav button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.nav button:hover{border-color:var(--acc)}
+.dots{display:flex;gap:8px;flex:1;justify-content:center}
+.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:0;background:var(--line)}
+.dots button[aria-current=true]{background:var(--acc);width:30px;border-radius:6px}
+.no3d{display:none;padding:20px;color:var(--mut)}
+.plist{display:grid;gap:26px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.proj .pic{display:block;background:#11161c;border-bottom:4px solid var(--c)}
+.proj img{display:block;width:100%;height:auto;aspect-ratio:1160/560;object-fit:cover}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 36px;padding:24px 26px 26px}
+.pl,.pr{display:flex;flex-direction:column;gap:10px}
+.pt .k{font:800 12px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.pt h3{font-size:clamp(28px,3.4vw,38px)}
+.pt p{margin:0;color:var(--mut);max-width:52ch}
+.pt .num{color:var(--c)}
+.proj .facts li::before{background:var(--c)}
+.proj .chips{margin-top:2px}
+.proj .chips .p{border-color:var(--c);color:var(--c)}
+.proj .more{background:var(--c);margin-top:6px}
+.proj[style*="22d3ee"] .more{color:#06202a}
+@media(max-width:760px){.pt{grid-template-columns:minmax(0,1fr);padding:20px}}
+footer{padding:20px 0 40px;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hg">
+<div>
+<h1>Mis apps hechas con IA</h1>
+<p>Cuatro proyectos que hice para la carrera de ingeniería civil y para trabajar más rápido. Los construyo con un equipo de IA que dirige Claude.</p>
+<div class="who">
+<span><b>Claude</b> dirige y revisa</span>
+<span><b>Codex</b> implementa</span>
+<span><b>OpenCode · Antigravity · Ollama</b> pruebas, tareas y trabajo local</span>
+</div>
+</div>
+<div class="stage" id="heroStage" aria-label="Escena 3D: un cerebro que representa a Claude reparte información a cuatro computadoras" role="img"><span class="hint">Mueve el dedo o el mouse</span></div>
+</div></header>
+
+<main><section class="show"><div class="wrap">
+<div class="sh"><h2>Cuatro proyectos</h2><p>Dos de ingeniería civil, uno de IA y uno de automatización. Cada uno tiene su página con una demo que se puede usar.</p></div>
+<div class="plist">
+<article class="proj" style="--c:#e4572e">
+<a class="pic" href="espectrolab/"><img src="espectrolab.jpg" alt="Escena 3D de EspectroLab" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">01 / 04</span><span class="k">Ingeniería sísmica · Norma E.030</span><h3>EspectroLab</h3><p>Un sismo llega a una ciudad en 3D y cada edificio responde según su periodo. Mientras tiembla, se arma el espectro de respuesta y se compara con el de diseño de la norma peruana.</p></div>
+<div class="pr"><ul class="facts"><li>Ondas P y S que viajan desde el epicentro, cerca o lejos</li><li>Daño real según la intensidad: fisuras, grietas y derrumbes</li><li>Tu edificio: periodo, espectro y fuerza por piso, paso a paso</li></ul>
+<div class="chips"><span>three.js</span><span>E.030 2018</span></div>
+<a class="more" href="espectrolab/">Ver la página completa →</a></div></div>
+</article>
+<article class="proj" style="--c:#0284c7">
+<a class="pic" href="hidroperfil/"><img src="hidroperfil.jpg" alt="Escena 3D de HidroPerfil" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">02 / 04</span><span class="k">Hidráulica · Agua para un pueblo</span><h3>HidroPerfil</h3><p>Sigue el agua desde una captación en la ladera hasta el reservorio y la red del pueblo. Calcula la presión y la velocidad en cada punto de la línea por gravedad.</p></div>
+<div class="pr"><ul class="facts"><li>Captación, línea de conducción, reservorio y red en 3D</li><li>Pérdidas con Hazen-Williams y línea de energía</li><li>Caudal de diseño desde la población y terreno que se arrastra</li></ul>
+<div class="chips"><span>three.js</span><span>Hazen-Williams</span></div>
+<a class="more" href="hidroperfil/">Ver la página completa →</a></div></div>
+</article>
+<article class="proj" style="--c:#22d3ee">
+<a class="pic" href="yeffai/"><img src="yeffai.jpg" alt="Escena 3D de YeffAI" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">03 / 04</span><span class="k">Inteligencia artificial · Equipo de IA</span><h3>YeffAI</h3><p>Un centro que reúne varias IA en un solo lugar. Claude piensa y reparte el trabajo, y cada IA hace la parte que mejor sabe hacer.</p></div>
+<div class="pr"><ul class="facts"><li>Reparte cada tarea según la cuota de cada IA</li><li>Bot de Telegram, extensión y servidor MCP</li><li>211 pruebas automáticas pasadas</li></ul>
+<div class="chips"><span>Python</span><span>Local</span><span class="p">Código privado hasta cerrar la revisión de seguridad</span></div>
+<a class="more" href="yeffai/">Ver la página completa →</a></div></div>
+</article>
+<article class="proj" style="--c:#3b82f6">
+<a class="pic" href="trazacad/"><img src="trazacad.jpg" alt="Escena 3D de TrazaCAD" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">04 / 04</span><span class="k">Dibujo técnico · AutoCAD</span><h3>TrazaCAD</h3><p>Arma un plano con ejes, columnas, vigas y cotas a partir de unas pocas medidas. Genera el script que AutoCAD dibuja por su cuenta.</p></div>
+<div class="pr"><ul class="facts"><li>Grilla que se toca y muestra el comando</li><li>Script .scr listo para AutoCAD</li><li>Ejes, columnas, vigas y cotas en capas</li></ul>
+<div class="chips"><span>AutoCAD</span><span>Script .scr</span></div>
+<a class="more" href="trazacad/">Ver la página completa →</a></div></div>
+</article>
+</div>
+</div></section></main>
+<footer><div class="wrap">Los datos de las demos son de ejemplo. Hecho con Claude.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.THREE){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{hero()})}
+
+/* ---------- utilidades ---------- */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const ORANGE=0xe4572e;
+const STD=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.15},o));
+const BASIC=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+const GLOW=(c,op)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+function word(txt,bg,fg,size){return canvasTex(512,320,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font=`800 ${size}px Archivo, Inter, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+4)})}
+function radial(c){return canvasTex(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,c+'cc');g.addColorStop(.35,c+'44');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,128,128)})}
+function glowSprite(c,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:radial(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(s,s,1);return sp}
+function screenTex(name,sub,col){return canvasTex(512,320,(x,w,h)=>{
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f1c27');g.addColorStop(1,'#0a1218');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle=col;x.fillRect(0,0,w,34);
+  x.fillStyle='#0a1218';[0,1,2].forEach(i=>{x.beginPath();x.arc(20+i*22,17,6,0,7);x.fill()});
+  x.fillStyle='#ffffff';x.font='800 70px Archivo, Inter, sans-serif';x.textAlign='left';x.fillText(name,26,118);
+  x.fillStyle='#ff9b78';x.font='600 34px Inter, sans-serif';x.fillText(sub,28,166);
+  for(let i=0;i<5;i++){x.fillStyle=i%2?col+'aa':'#3b5366';const ww=80+((i*97)%260);x.fillRect(28+(i%3)*18,200+i*22,ww,10)}
+})}
+function makeStage(el,camPos,look){
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(2,devicePixelRatio));el.prepend(R.domElement);
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);
+  C.position.set(...camPos);C.lookAt(...look);
+  S.add(new THREE.HemisphereLight(0xffffff,0x3a3f46,.8));
+  const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,6,5);S.add(dl);
+  const fit=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+  new ResizeObserver(fit).observe(el);fit();
+  const st={R,S,C,vis:true};
+  new IntersectionObserver(es=>{st.vis=es[0].isIntersecting}).observe(el);
+  return st;
+}
+/* cerebro de partículas con dos hemisferios y sinapsis */
+function brain(s,n){
+  const g=new THREE.Group(),P=[],pos=[],col=[];
+  const c1=new THREE.Color(0xff6a3d),c2=new THREE.Color(0xffc9b3),tmp=new THREE.Color();
+  for(let i=0;i<n;i++){
+    const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);
+    const x=r*Math.cos(th),y=u,z=r*Math.sin(th),side=x>=0?1:-1;
+    const phi=Math.acos(u),fold=1+.08*Math.sin(9*th)*Math.sin(7*phi)+.04*Math.sin(17*phi);
+    const d=Math.random()<.8?1:.55+Math.random()*.4;
+    let X=(x*.92*fold*d+side*.09)*s,Y=y*.78*fold*d*s,Z=z*1.18*fold*d*s;
+    if(Y<-.35*s)Y=-.35*s+(Y+.35*s)*.55;
+    P.push(V(X,Y,Z));pos.push(X,Y,Z);
+    tmp.copy(c1).lerp(c2,Math.random());col.push(tmp.r,tmp.g,tmp.b);
+  }
+  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const pts=new THREE.Points(bg,new THREE.PointsMaterial({size:Math.max(.034*s,.024),vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  g.add(pts);
+  const seg=[];for(let k=0;k<Math.round(n/9);k++){const a=P[(Math.random()*n)|0];let best=null,bd=1e9;for(let j=0;j<24;j++){const b=P[(Math.random()*n)|0];const dd=a.distanceTo(b);if(dd>.05*s&&dd<bd){bd=dd;best=b}}if(best&&bd<.45*s)seg.push(a.x,a.y,a.z,best.x,best.y,best.z)}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
+  const syn=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xffb08f,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));
+  g.add(syn);
+  const core=glowSprite('#ff7a4a',3.2*s);g.add(core);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.05*s,.6*s,12),GLOW(0xff8f6b,.35));stem.position.y=-.62*s;g.add(stem);
+  return {g,pts,syn,core};
+}
+/* computadora: monitor, soporte y teclado */
+function computer(name,sub,col){
+  const g=new THREE.Group(),dark=STD(0x1b1e22,{metalness:.5,roughness:.35}),mid=STD(0x2b3036,{metalness:.4});
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(1.24,.82,.07),dark);frame.position.y=.68;g.add(frame);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.14,.72),new THREE.MeshBasicMaterial({map:screenTex(name,sub,col),color:0xbbbbbb}));scr.position.set(0,.68,.037);g.add(scr);
+  const halo=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.05),GLOW(new THREE.Color(col).getHex(),0));halo.position.set(0,.68,.05);g.add(halo);
+  const neck=new THREE.Mesh(new THREE.BoxGeometry(.08,.32,.06),mid);neck.position.set(0,.16,-.02);g.add(neck);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(.5,.04,.3),mid);base.position.y=.02;g.add(base);
+  const kb=new THREE.Mesh(new THREE.BoxGeometry(.95,.035,.3),mid);kb.position.set(0,.02,.45);kb.rotation.x=.06;g.add(kb);
+  const keys=new THREE.Mesh(new THREE.PlaneGeometry(.86,.22),new THREE.MeshBasicMaterial({map:canvasTex(256,64,(x)=>{x.fillStyle='#1b1e22';x.fillRect(0,0,256,64);x.fillStyle='#4a5159';for(let r=0;r<3;r++)for(let c=0;c<14;c++)x.fillRect(4+c*18,6+r*19,14,14)})}));
+  keys.rotation.x=-Math.PI/2+.06;keys.position.set(0,.04,.45);g.add(keys);
+  const led=new THREE.Mesh(new THREE.BoxGeometry(.06,.02,.01),BASIC(col));led.position.set(.5,.3,.037);g.add(led);
+  return {g,scr,halo,flash:0};
+}
+
+/* ---------- escena principal ---------- */
+function hero(){
+  const el=$('heroStage');
+  const H=makeStage(el,[0,2.7,8.8],[0,.1,0]);
+  const {S,C,R}=H;
+  const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<700;i++){const r=12+Math.random()*14,a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);sp.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a))}
+  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  S.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x9aa0a8,size:.06})));
+  const floor=new THREE.PolarGridHelper(5,12,6,72,0x4a3a33,0x2a2e33);floor.position.y=-.75;S.add(floor);
+  const B=brain(1.25,2600);B.g.position.y=.55;S.add(B.g);
+  const cl=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(512,140,(x)=>{x.textAlign='center';x.fillStyle='#f4f3ef';x.font='800 64px Archivo, Inter, sans-serif';x.fillText('Claude',256,64);x.fillStyle='#ff9b78';x.font='600 34px Inter, sans-serif';x.fillText('dirige y revisa',256,116)}),transparent:true,depthWrite:false}));
+  cl.scale.set(2.2,.6,1);cl.position.set(0,2.05,0);S.add(cl);
+  const orbit=new THREE.Group();S.add(orbit);
+  const N=[['Codex','implementa','#5b8bd6'],['OpenCode','pruebas','#5fae7a'],['Antigravity','tareas','#d4a640'],['Ollama','trabajo local','#9b7fd1']];
+  const pcs=[],packs=[],arcs=[],RAD=3.7;
+  N.forEach(([n,s,col],i)=>{
+    const a=i/N.length*Math.PI*2+Math.PI/4;
+    const pc=computer(n,s,col);pc.g.position.set(Math.cos(a)*RAD,-.75,Math.sin(a)*RAD);pc.ph=i*1.4;orbit.add(pc.g);pcs.push(pc);
+    const lg=new THREE.BufferGeometry().setFromPoints(Array.from({length:40},()=>V(0,0,0)));
+    const line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:new THREE.Color(col).getHex(),transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));
+    orbit.add(line);arcs.push({line,pc});
+    for(let k=0;k<3;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),BASIC(k?0xffffff:new THREE.Color(col).getHex()));const gl=glowSprite(col,.5);d.add(gl);orbit.add(d);packs.push({d,pc,o:k/3+i*.11,last:0})}
+  });
+  const S0=V(0,.55,0),M=V(),E=V(),q=V();
+  const bez=(u,a,m,b,out)=>out.set(0,0,0).addScaledVector(a,(1-u)*(1-u)).addScaledVector(m,2*(1-u)*u).addScaledVector(b,u*u);
+  let tx=0,ty=0,cx=0,cy=0;
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2});
+  el.addEventListener('pointerleave',()=>{tx=ty=0});
+  const clock=new THREE.Clock(),camW=V();
+  (function loop(){
+    requestAnimationFrame(loop);if(!H.vis)return;
+    const t=clock.getElapsedTime(),sp=RM?0:1;
+    B.g.rotation.y=t*.25*sp;B.syn.material.opacity=.25+.2*Math.abs(Math.sin(t*3.1))*sp;
+    const pulse=1+Math.sin(t*2.2)*.04*sp;B.pts.scale.setScalar(pulse);B.core.material.opacity=.7+.3*Math.sin(t*2.2);
+    orbit.rotation.y=t*.1*sp;
+    C.getWorldPosition(camW);
+    pcs.forEach(pc=>{pc.g.position.y=-.75+Math.sin(t*1.3+pc.ph)*.12*sp;const lp=camW.clone();lp.y=pc.g.getWorldPosition(V()).y+.5;pc.g.lookAt(lp);pc.flash*=.92;pc.halo.material.opacity=pc.flash*.5;pc.scr.material.color.setScalar(.72+.28*pc.flash)});
+    arcs.forEach(({line,pc})=>{E.copy(pc.g.position);E.y+=.7;M.copy(E).multiplyScalar(.5);M.y=2.3;const p=line.geometry.attributes.position;for(let i=0;i<40;i++){bez(i/39,S0,M,E,q);p.setXYZ(i,q.x,q.y,q.z)}p.needsUpdate=true});
+    packs.forEach(pk=>{const u=(t*.32*sp+pk.o)%1;E.copy(pk.pc.g.position);E.y+=.7;M.copy(E).multiplyScalar(.5);M.y=2.3;bez(u,S0,M,E,pk.d.position);if(u<pk.last)pk.pc.flash=1;pk.last=u;pk.d.scale.setScalar(.6+.6*Math.sin(u*Math.PI))});
+    cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+    C.position.set(cx*1.8,2.7-cy*1.2,8.8);C.lookAt(0,.1,0);
+    R.render(S,C);
+  })();
+}
+
+
+}
+</script>
+</body>
+</html>

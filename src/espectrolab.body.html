@@ -1,0 +1,43 @@
+<nav class="top"><div class="wrap"><a class="back" href="https://claude.ai/artifact/X4q5CPhSJjsHFxVpbskVWg" target="_blank" rel="noopener">← Mis apps</a><span class="tn">EspectroLab</span>
+<div class="tl" id="tl"><button data-go="res">Resumen</button><button data-go="ide">La idea</button><button data-go="que">Qué hace</button><button data-go="lab">Laboratorio</button><button data-go="fza">Fuerza en la base</button><button data-go="flu">Cómo funciona</button></div></div><i class="prog" id="prog"></i></nav>
+<header class="hero full"><div class="wrap hg">
+<div>
+<p class="kicker">Herramienta 02 · Ingeniería sísmica</p>
+<h1>Espectro<em>Lab</em></h1>
+<p class="lead">Dibuja el espectro de diseño sísmico de la Norma E.030. Cambias zona, suelo, uso y sistema, y ves al instante cómo cambia la aceleración de diseño.</p>
+<div class="chips"><span>E.030</span><span>Interactivo</span><span>Didáctico</span></div>
+<div class="cta"><button class="btn pri" data-go="lab">Ver la demo</button><button class="btn ghost" data-go="flu">Cómo funciona</button></div>
+</div>
+<div class="stage" id="heroStage" role="img" aria-label="Escena 3D: un edificio se mueve sobre un suelo que vibra, con ondas sísmicas"><p class="no3d" id="no3d">La vista 3D no cargó, pero el resto de la página funciona.</p><span class="hint">Arrastra para girar</span></div>
+</div></header>
+<main>
+<div class="wrap"><div class="stats" id="stats"></div></div>
+<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">En resumen</span><h2>Por qué existe EspectroLab</h2></div><p>Lo más importante en tres pasos: qué problema tenía, qué hace la herramienta y qué gano con ella.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
+<section class="s" id="ide"><div class="wrap"><div class="sh rv"><div><span class="eyb">La idea, con calma</span><h2>Qué es un espectro y para qué sirve</h2></div><p>Antes de mover botones, vale la pena entender qué dibuja la curva y por qué la norma la usa para diseñar.</p></div><div class="rv" id="idea"></div></div></section>
+<section class="s" id="que"><div class="wrap"><div class="sh rv"><div><span class="eyb">01 · Qué hace</span><h2>La norma, en un gráfico que se mueve</h2></div><p>Junta las tablas de la norma en una sola pantalla y muestra el resultado mientras eliges.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="s" id="lab"><div class="wrap">
+<div class="sh rv"><div><span class="eyb">02 · Laboratorio</span><h2>Arma tu espectro</h2></div><p>Elige los parámetros, mueve el periodo o toca el gráfico en cualquier punto. La línea punteada es el espectro anterior, para comparar. Abajo calculas el periodo de tu edificio y ves el cálculo completo.</p></div>
+<div class="lab rv">
+<div class="panel ctl" id="ctl"></div>
+<div class="panel"><div class="form" id="form"></div><svg class="svgc" id="sp" viewBox="0 0 700 330" role="img" aria-label="Espectro de diseño sísmico"></svg>
+<label style="display:flex;gap:12px;align-items:center;margin-top:8px;font:600 14px var(--fm)">T = <span id="tv" style="min-width:56px">0.50 s</span><input type="range" id="T" min="0.05" max="3" step="0.01" value="0.5" style="flex:1" aria-label="Periodo de la estructura"></label>
+<div class="read"><div><b id="rc">2.50</b><span>factor C</span></div><div><b id="rs">0.00</b><span>Sa / g</span></div><div><b id="rz">—</b><span>tramo del espectro</span></div></div>
+<p class="note" id="nt"></p></div>
+</div>
+<div class="row2 rv">
+<div class="panel"><div class="ph"><h3>Tu edificio</h3><small>periodo con la fórmula de la norma</small></div><div id="ted"></div></div>
+<div class="panel"><div class="ph"><h3>Paso a paso</h3><small>el cálculo con tus datos</small></div><div id="pap"></div></div>
+</div>
+</div></section>
+<section class="s" id="fza"><div class="wrap">
+<div class="sh rv"><div><span class="eyb">03 · Fuerza en la base</span><h2>Qué tanto empuja el sismo</h2></div><p>La cortante en la base es Sa/g por el peso sísmico del edificio: la carga muerta más una parte de la carga viva. Luego la norma la reparte entre los pisos: los de arriba reciben más fuerza, y más aún si el edificio es alto y flexible. Mira cómo cambian las flechas mientras el edificio se mueve.</p></div>
+<div class="panel rv fzp"><div class="ph"><h3>Del peso a la fuerza</h3><small>el edificio de tu laboratorio, con sus datos</small></div>
+<canvas id="fzc" width="1120" height="600" role="img" aria-label="Animación: el suelo se mueve, el edificio oscila y las flechas muestran la fuerza en cada piso; a la derecha el peso se multiplica por cada factor hasta llegar a la cortante en la base"></canvas>
+<div class="fzr"><label class="sl" style="flex:1">Peso sísmico P <b id="pv">2000 t</b><input type="range" id="P" min="200" max="8000" step="100" value="2000" aria-label="Peso sísmico del edificio"></label><button class="btn sm" id="fzR">Repetir la cuenta</button></div>
+<p class="note" id="fzN"></p></div>
+</div>
+</div></section>
+<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">04 · Cómo funciona</span><h2>De los parámetros al espectro</h2></div><p>Avanza solo. También puedes tocar un paso o usar las flechas.</p></div>
+<div class="flowbox rv"><div class="flow" id="flow"></div><div class="panel fdet" id="fdet"></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>EspectroLab · basado en la Norma E.030 (2018)</span><span>Herramienta didáctica: para un diseño real, verifica siempre con la norma vigente.</span></div></footer>

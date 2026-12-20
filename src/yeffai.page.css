@@ -1,0 +1,27 @@
+body{background:radial-gradient(1100px 700px at 0% 40%,#22d3ee0c,transparent 60%),var(--bg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.tasks{display:grid;gap:8px}
+.task{display:flex;gap:12px;align-items:center;text-align:left;font:600 15px var(--fb);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 13px;cursor:pointer;transition:border-color .25s,transform .2s,background .25s}
+.task:hover{transform:translateX(3px);border-color:#22d3ee88}
+.task .ico{width:36px;height:36px;flex:none}
+.task .ico svg{width:20px;height:20px}
+.task[aria-pressed=true]{border-color:var(--acc);background:linear-gradient(90deg,#22d3ee1f,transparent);box-shadow:0 0 0 3px #22d3ee22}
+.why{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--panel2);border-radius:0 12px 12px 0;min-height:96px;font-size:15px}
+.why b{color:var(--acc)}
+.netp{background:radial-gradient(ellipse at 50% 20%,#16246a88,transparent 70%),var(--panel)}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:420px){.donut{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.leg{display:grid;gap:7px;font-size:14px;width:100%}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg b{margin-left:auto;font:600 14px var(--fm)}
+.log{font:13px/1.5 var(--fm);background:#040816;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:186px;display:grid;align-content:start;gap:4px;overflow:hidden}
+.log .t{color:#5f6d99}.log .ok{color:#34d399}.log .w{color:#fbbf24}
+.log div{animation:fade .4s ease}
+.tests{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:center}
+@media(max-width:860px){.tests{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(48px,8vw,84px)/1 var(--fh);color:#34d399}
+.tbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:14px 0 10px}
+.tbar i{display:block;height:100%;width:0;background:#34d399}
