@@ -1,20 +1,20 @@
 Object.assign(TH,{acc:'#5eead4',accHex:0x0ea5e9,sub:'#5eead4',grid1:0x21557a,grid2:0x0f3350,star:0xb9d6ea,ped:0x0a2a40,ink:'#f0f8ff',font:'Outfit'});
-cap3d('El agua aflora en la ladera, entra a la captación y baja por gravedad en un tubo de PVC hasta el reservorio, en un punto alto y fuera del pueblo. Desde ahí la aducción baja a la red, que reparte a cada casa. Usa los botones para acercarte a cada parte.');
-stats($('stats'),[['1.6 km','de línea en el ejemplo'],['5','diámetros para comparar'],['60 m','de desnivel en el ejemplo'],['C = 150','tubo de PVC']]);
-summary($('sum'),[['Una línea mal elegida no lleva el agua','Con un tubo muy chico el agua no llega, y con uno muy grande va lenta y se gasta de más. En una tabla de Excel eso no se ve.'],['El cálculo dibujado sobre el terreno','Con el caudal y el diámetro calcula la pérdida de energía y la dibuja sobre el perfil, junto con la presión en cada punto.'],['Elijo el tubo viendo el resultado','Sé al instante si el agua llega, dónde la presión es muy alta y si la velocidad está en el rango.']],['Perfil del terreno con la línea de energía','Presión y velocidad en cada punto','Avisos si el agua no llega o va muy lenta','Comparación de cinco diámetros'],['JavaScript','SVG','Hazen-Williams']);
+cap3d('Water springs out of the hillside, enters the intake and flows downhill by gravity through a PVC pipe to the reservoir, which sits on high ground outside the village. From there the supply line runs down to the network, which delivers to every house. Use the buttons to zoom in on each part.');
+stats($('stats'),[['1.6 km','of pipeline in the example'],['5','diameters to compare'],['60 m','of elevation drop in the example'],['C = 150','PVC pipe']]);
+summary($('sum'),[['A badly chosen pipe won\'t deliver the water','With a pipe that\'s too small the water doesn\'t make it, and with one that\'s too big it flows slowly and costs more than it should. You can\'t see that in an Excel table.'],['The calculation drawn over the terrain','From the flow and the diameter it works out the head loss and draws it over the profile, along with the pressure at every point.'],['I pick the pipe by looking at the result','I know right away whether the water arrives, where the pressure gets too high and whether the velocity is within range.']],['Ground profile with the hydraulic grade line','Pressure and velocity at every point','Warnings when water doesn\'t arrive or flows too slowly','Comparison of five diameters'],['JavaScript','SVG','Hazen-Williams']);
 cards($('cards'),[
- ['chart','Perfil del terreno','Dibuja el recorrido de la línea con sus subidas y bajadas.'],
- ['bolt','Pérdida de energía','Calcula con Hazen-Williams cuánta energía pierde el agua por fricción.'],
- ['gauge','Presión en cada punto','Muestra la presión como la distancia entre la línea de energía y el tubo.'],
- ['target','Velocidad del agua','Revisa si la velocidad queda en el rango recomendado.'],
- ['check','Avisos claros','Avisa si el agua no llega, si va muy lenta o si hay presión muy alta.'],
- ['split','Compara diámetros','Pone lado a lado los diámetros para el mismo caudal.']]);
+ ['chart','Ground profile','Draws the pipeline route with its ups and downs.'],
+ ['bolt','Head loss','Uses Hazen-Williams to work out how much energy the water loses to friction.'],
+ ['gauge','Pressure at every point','Shows the pressure as the distance between the hydraulic grade line and the pipe.'],
+ ['target','Water velocity','Checks whether the velocity stays within the recommended range.'],
+ ['check','Clear warnings','Warns you if the water doesn\'t arrive, flows too slowly or the pressure gets too high.'],
+ ['split','Compares diameters','Puts the diameters side by side for the same flow.']]);
 flow($('flow'),$('fdet'),[
- ['chart','Se carga el terreno','Cada punto del recorrido tiene su distancia y su cota, tomadas del levantamiento topográfico. Con eso se arma el perfil: por dónde sube y baja el tubo desde la captación hasta el reservorio.'],
- ['gauge','Eliges caudal y tubo','El caudal sale de la demanda: población por dotación, con el factor del día de mayor consumo. El diámetro es lo que estás decidiendo, y el material da el coeficiente C (150 para PVC).'],
- ['bolt','Se calcula la pérdida','Hazen-Williams da cuánta energía se pierde por fricción: hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87). Duplicar el caudal casi cuadruplica la pérdida, y pasar a un diámetro mayor la reduce mucho.'],
- ['layers','Se traza la línea de energía','Parte de la cota de la captación y baja de forma pareja con la pérdida acumulada. Mientras más grande la pérdida, más inclinada la línea. Sin caudal, la línea queda horizontal: es la línea estática.'],
- ['target','Se lee la presión','La presión en cada punto es la línea de energía menos la cota del tubo. Si da negativa, el agua no pasa por ese punto. Si es muy alta, el tubo puede reventar y se pone una cámara rompe presión.']],9000);
+ ['chart','The terrain is loaded','Each point along the route has a distance and an elevation, taken from the topographic survey. That gives the profile: where the pipe goes up and down between the intake and the reservoir.'],
+ ['gauge','You pick the flow and the pipe','The flow comes from demand: population times the per-capita allowance, times the maximum-day factor. The diameter is what you\'re deciding, and the material sets the C coefficient (150 for PVC).'],
+ ['bolt','The head loss is calculated','Hazen-Williams gives how much energy is lost to friction: hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87). Doubling the flow almost quadruples the loss, and going up one pipe size cuts it a lot.'],
+ ['layers','The hydraulic grade line is drawn','It starts at the intake elevation and drops steadily with the accumulated head loss. The bigger the loss, the steeper the line. With no flow, the line stays flat: that\'s the static line.'],
+ ['target','The pressure is read','The pressure at each point is the hydraulic grade line minus the pipe elevation. If it comes out negative, water doesn\'t get past that point. If it\'s too high, the pipe can burst, so a pressure-break chamber is added.']],9000);
 
 /* ---------- terreno inventado ---------- */
 const TER=[[0,360],[150,352],[300,345],[420,349],[560,334],[700,326],[820,331],[960,318],[1100,312],[1250,306],[1400,303],[1600,300]];
@@ -39,14 +39,14 @@ const terr=svgEl('path',{fill:'url(#tg)',opacity:.85},pf);
 const presA=svgEl('path',{fill:'#0284c7',opacity:.18,'clip-path':'url(#cp)'},pf);
 const negA=svgEl('path',{fill:'#dc2626',opacity:.25,'clip-path':'url(#cp)'},pf);
 const stat=svgEl('line',{x1:X0,x2:X1,stroke:'#4d6376','stroke-dasharray':'6 5','stroke-width':1.2},pf);
-const statT=svgText(pf,X1,0,'línea estática',{'text-anchor':'end','font-size':11.5,fill:'#4d6376'});
+const statT=svgText(pf,X1,0,'static line',{'text-anchor':'end','font-size':11.5,fill:'#4d6376'});
 const pipe=svgEl('path',{fill:'none',stroke:'#334155','stroke-width':4,'stroke-linecap':'round'},pf);
 const hgl=svgEl('path',{fill:'none',stroke:'#0284c7','stroke-width':3,'clip-path':'url(#cp)'},pf);
-const hglT=svgText(pf,0,0,'línea de energía',{'font-size':11.5,'font-weight':700,fill:'#0284c7'});
+const hglT=svgText(pf,0,0,'hydraulic grade line',{'font-size':11.5,'font-weight':700,fill:'#0284c7'});
 const drops=Array.from({length:22},(_,k)=>({e:svgEl('circle',{r:3.2,fill:'#38bdf8',stroke:'#fff','stroke-width':1},pf),o:k/22}));
 const cap=svgEl('g',{},pf),res=svgEl('g',{},pf);
-svgEl('rect',{x:-14,y:-22,width:28,height:22,rx:3,fill:'#0b2235'},cap);svgText(cap,0,-28,'captación',{'text-anchor':'middle','font-size':11,fill:'#0b2235','font-weight':700});
-svgEl('rect',{x:-20,y:-20,width:40,height:20,rx:4,fill:'#0b2235'},res);svgEl('rect',{x:-17,y:-12,width:34,height:9,fill:'#38bdf8'},res);svgText(res,0,-26,'reservorio',{'text-anchor':'middle','font-size':11,fill:'#0b2235','font-weight':700});
+svgEl('rect',{x:-14,y:-22,width:28,height:22,rx:3,fill:'#0b2235'},cap);svgText(cap,0,-28,'intake',{'text-anchor':'middle','font-size':11,fill:'#0b2235','font-weight':700});
+svgEl('rect',{x:-20,y:-20,width:40,height:20,rx:4,fill:'#0b2235'},res);svgEl('rect',{x:-17,y:-12,width:34,height:9,fill:'#38bdf8'},res);svgText(res,0,-26,'reservoir',{'text-anchor':'middle','font-size':11,fill:'#0b2235','font-weight':700});
 const cur=svgEl('line',{y1:Y1,y2:Y0,stroke:'#0b2235','stroke-dasharray':'3 4',opacity:0},pf);
 const hit=svgEl('rect',{x:X0,y:Y1,width:X1-X0,height:Y0-Y1,fill:'transparent'},pf);
 const nodes=TER.map((p,k)=>{if(k===0)return null;const c=svgEl('circle',{r:7,fill:'#fff',stroke:'#0b2235','stroke-width':2,style:'cursor:ns-resize;touch-action:none'},pf);c.addEventListener('pointerdown',e=>{e.stopPropagation();c.setPointerCapture(e.pointerId);c.dataset.on=1});
@@ -56,7 +56,7 @@ const placeNodes=()=>nodes.forEach((c,k)=>{if(c){c.setAttribute('cx',px(TER[k][0
 let R=null,shownHg=null;
 const pathXY=(arr)=>arr.map((z,i)=>`${i?'L':'M'}${px(XS[i]).toFixed(1)},${py(z).toFixed(1)}`).join('');
 function drawGrid(){gridG.innerHTML='';for(let z=Math.ceil(ymin/20)*20;z<=ymax;z+=20){svgEl('line',{x1:X0,x2:X1,y1:py(z),y2:py(z),stroke:'#e3edf4'},gridG);svgText(gridG,X0-8,py(z)+4,z,{'text-anchor':'end','font-size':11,fill:'#4d6376','font-family':'Source Code Pro'})}
-  [0,400,800,1200,1600].forEach(x=>svgText(gridG,px(x),Y0+18,x===0?'0 m':x+' m',{'text-anchor':'middle','font-size':11,fill:'#4d6376','font-family':'Source Code Pro'}));svgText(gridG,X0,14,'cota (m)',{'font-size':11.5,fill:'#0b2235','font-weight':700})}
+  [0,400,800,1200,1600].forEach(x=>svgText(gridG,px(x),Y0+18,x===0?'0 m':x+' m',{'text-anchor':'middle','font-size':11,fill:'#4d6376','font-family':'Source Code Pro'}));svgText(gridG,X0,14,'elevation (m)',{'font-size':11.5,fill:'#0b2235','font-weight':700})}
 function drawStatic(hg){
   terr.setAttribute('d',pathXY(ZS)+`L${px(LT)},${Y0}L${px(0)},${Y0}Z`);pipe.setAttribute('d',pathXY(ZS));
   stat.setAttribute('y1',py(Z0));stat.setAttribute('y2',py(Z0));statT.setAttribute('y',py(Z0)-6);
@@ -65,24 +65,24 @@ function drawStatic(hg){
   let up='',dn='';hg.forEach((h,i)=>{up+=`${i?'L':'M'}${px(XS[i]).toFixed(1)},${py(Math.max(h,ZS[i])).toFixed(1)}`});for(let i=NP-1;i>=0;i--)up+=`L${px(XS[i]).toFixed(1)},${py(ZS[i]).toFixed(1)}`;presA.setAttribute('d',up+'Z');
   hg.forEach((h,i)=>{dn+=`${i?'L':'M'}${px(XS[i]).toFixed(1)},${py(Math.min(h,ZS[i])).toFixed(1)}`});for(let i=NP-1;i>=0;i--)dn+=`L${px(XS[i]).toFixed(1)},${py(ZS[i]).toFixed(1)}`;negA.setAttribute('d',dn+'Z');
   const k=Math.round(NP*.55);hglT.setAttribute('x',px(XS[k])+6);hglT.setAttribute('y',Math.max(Y1+12,Math.min(Y0-6,py(hg[k])-8)))}
-const fm=(v,d=1)=>v.toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fm=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 function update(fast){R=calc(Q,D);$('qv').textContent=fm(Q);
   const lo=Math.min(...ZS,...R.hg);ymin=Math.max(lo,250)-10;ymin=Math.floor(Math.min(ymin,290)/10)*10;ymax=Z0+24;drawGrid();
   const from=shownHg||R.hg.map(()=>Z0),to=R.hg;tween(fast?0:shownHg?650:900,u=>{const h=from.map((a,i)=>lerp(a,to[i],u));drawStatic(h)}).then(()=>shownHg=to);
   const vc=R.V<.6||R.V>3?'#f59e0b':'#14b8a6';
-  $('kpi').innerHTML=[[fm(R.H)+' m','pérdida total','#0284c7'],[fm(R.V,2)+' m/s','velocidad',vc],[fm(R.pmin)+' m','presión mínima',R.pmin<0?'#dc2626':'#14b8a6'],[fm(R.pmax)+' m','presión máxima',R.pmax>PMAX?'#f59e0b':'#14b8a6'],[fm(R.pend)+' m','presión al llegar',R.pend<0?'#dc2626':'#0284c7']].map(([b,s,c])=>`<div style="--c:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
-  let m,c;if(R.neg>=0){m=`El agua no llega: la línea de energía baja del tubo cerca de los ${Math.round(XS[R.neg])} m. Prueba un tubo más grande o menos caudal.`;c='bad'}
-  else if(R.V<.6){m='El agua llega, pero va lenta: con menos de 0.6 m/s puede dejar sedimentos en el tubo.';c='mid'}
-  else if(R.V>3){m='El agua llega, pero va muy rápida: más de 3 m/s desgasta el tubo y produce golpes de ariete.';c='mid'}
-  else if(R.pmax>PMAX){m=`La línea funciona, pero en algún tramo pasa de ${PMAX} m de presión: ahí se suele poner una cámara rompe presión.`;c='mid'}
-  else{m='La línea funciona: el agua llega con presión y la velocidad está en el rango recomendado.';c='ok'}
+  $('kpi').innerHTML=[[fm(R.H)+' m','total head loss','#0284c7'],[fm(R.V,2)+' m/s','velocity',vc],[fm(R.pmin)+' m','minimum pressure',R.pmin<0?'#dc2626':'#14b8a6'],[fm(R.pmax)+' m','maximum pressure',R.pmax>PMAX?'#f59e0b':'#14b8a6'],[fm(R.pend)+' m','pressure at the end',R.pend<0?'#dc2626':'#0284c7']].map(([b,s,c])=>`<div style="--c:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+  let m,c;if(R.neg>=0){m=`The water doesn't arrive: the hydraulic grade line drops below the pipe around ${Math.round(XS[R.neg])} m. Try a bigger pipe or less flow.`;c='bad'}
+  else if(R.V<.6){m='The water arrives, but slowly: below 0.6 m/s it can leave sediment in the pipe.';c='mid'}
+  else if(R.V>3){m='The water arrives, but too fast: above 3 m/s it wears the pipe and causes water hammer.';c='mid'}
+  else if(R.pmax>PMAX){m=`The line works, but somewhere the pressure goes above ${PMAX} m: that's usually where a pressure-break chamber goes.`;c='mid'}
+  else{m='The line works: the water arrives with pressure and the velocity is in the recommended range.';c='ok'}
   $('msg').className='msg '+c;$('msg').textContent=m;
   [...$('dia').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===D));drawCmp();placeNodes();updSteps()}
 $('dia').innerHTML=DIA.map(([d,n])=>`<button data-d="${d}">${n}</button>`).join('');
 [...$('dia').children].forEach(b=>b.addEventListener('click',()=>{D=+b.dataset.d;update()}));
 $('Q').addEventListener('input',()=>{Q=+$('Q').value;update()});
 const tipAt=e=>{const r=pf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*760;const s=Math.max(0,Math.min(LT,(x-X0)/(X1-X0)*LT)),i=Math.round(s/LT*(NP-1));cur.setAttribute('x1',px(XS[i]));cur.setAttribute('x2',px(XS[i]));cur.setAttribute('opacity',.6);
-  return `<b>${Math.round(XS[i])} m</b><br>cota del tubo: ${fm(ZS[i])} m<br>línea de energía: ${fm(R.hg[i])} m<br>presión: <b>${fm(R.p[i])} m</b>`};
+  return `<b>${Math.round(XS[i])} m</b><br>pipe elevation: ${fm(ZS[i])} m<br>hydraulic grade line: ${fm(R.hg[i])} m<br>pressure: <b>${fm(R.p[i])} m</b>`};
 tip(hit,e=>tipAt(e));hit.addEventListener('pointerleave',()=>cur.setAttribute('opacity',0));
 let t0=null;
 (function flowLoop(now){requestAnimationFrame(flowLoop);if(!R)return;if(t0===null)t0=now||0;const t=((now||0)-t0)/1000;const lim=R.neg>=0?R.neg:NP-1;
@@ -97,37 +97,37 @@ const VB=DIA.map(([d,n],k)=>{const x=VX0+20+k*64;const r=svgEl('rect',{x,y:VY0,w
   svgText(vb,x+20,VY0+18,n,{'text-anchor':'middle','font-size':12,fill:'#4d6376'});r.addEventListener('click',()=>{D=d;update()});return{r,t,v:0}});
 function drawCmp(){const rows=DIA.map(([d,n])=>{const c=calc(Q,d);const ok=c.neg<0,vok=c.V>=.6&&c.V<=3,pok=c.pmax<=PMAX;return{d,n,c,ok,vok,pok}});
   VB.forEach((b,k)=>{const v=rows[k].c.V,a=b.v;b.r.setAttribute('fill',rows[k].d===D?'#0284c7':'#93c5e8');tween(600,u=>{b.v=lerp(a,v,u);b.r.setAttribute('y',vy(b.v));b.r.setAttribute('height',VY0-vy(b.v));b.t.setAttribute('y',vy(b.v)-5)});b.t.textContent=fm(v,2)});
-  $('ct').innerHTML=`<tr><th>Tubo</th><th>Pérdida</th><th>¿Llega?</th><th>Veredicto</th></tr>`+rows.map(r=>{const vd=!r.ok?['No llega','n']:!r.vok?['Velocidad fuera de rango','m']:!r.pok?['Necesita cámara rompe presión','m']:['Funciona','y'];
-    return `<tr data-d="${r.d}" class="${r.d===D?'on':''}"><td><b>${r.n}</b></td><td>${fm(r.c.H)} m</td><td class="${r.ok?'y':'n'}">${r.ok?'Sí':'No'}</td><td class="${vd[1]}">${vd[0]}</td></tr>`}).join('');
+  $('ct').innerHTML=`<tr><th>Pipe</th><th>Head loss</th><th>Arrives?</th><th>Verdict</th></tr>`+rows.map(r=>{const vd=!r.ok?['Doesn\'t arrive','n']:!r.vok?['Velocity out of range','m']:!r.pok?['Needs a pressure-break chamber','m']:['Works','y'];
+    return `<tr data-d="${r.d}" class="${r.d===D?'on':''}"><td><b>${r.n}</b></td><td>${fm(r.c.H)} m</td><td class="${r.ok?'y':'n'}">${r.ok?'Yes':'No'}</td><td class="${vd[1]}">${vd[0]}</td></tr>`}).join('');
   $('ct').querySelectorAll('tr[data-d]').forEach(tr=>tr.addEventListener('click',()=>{D=+tr.dataset.d;update()}))}
 /* caudal de diseño: Qp = población · dotación / 86400 ; Qmd = 1.3 · Qp */
 const DOT={sierra:80,costa:90,selva:100};let reg='sierra';
-$('qd').innerHTML=`<label class="sl">Población futura <b id="qpv">1200 hab</b><input type="range" id="qpop" min="100" max="5000" step="50" value="1200" aria-label="Población futura"></label>
-<div class="seg" id="qreg" style="--n:3">${Object.entries(DOT).map(([k,v])=>`<button data-r="${k}" aria-pressed="${k===reg}">${k[0].toUpperCase()+k.slice(1)}<small>${v} L/hab/día</small></button>`).join('')}</div>
-<div class="tedr"><div><b id="qqp">0.00</b><span>Qp, L/s</span></div><div><b>1.3</b><span>K1, día de mayor consumo</span></div><div><b id="qqm">0.00</b><span>Qmd, L/s</span></div></div>
-<p class="note">La línea de conducción se diseña con el caudal máximo diario Qmd. Dotaciones con arrastre hidráulico para el ámbito rural, referenciales.</p><button class="btn pri sm" id="qGo">Usar este caudal en el simulador</button>`;
-const qDes=()=>{const P=+$('qpop').value,qp=P*DOT[reg]/86400,qm=1.3*qp;$('qpv').textContent=P.toLocaleString('es-PE')+' hab';$('qqp').textContent=fm(qp,2);$('qqm').textContent=fm(qm,2);return qm};
+$('qd').innerHTML=`<label class="sl">Future population <b id="qpv">1,200 people</b><input type="range" id="qpop" min="100" max="5000" step="50" value="1200" aria-label="Future population"></label>
+<div class="seg" id="qreg" style="--n:3">${Object.entries(DOT).map(([k,v])=>`<button data-r="${k}" aria-pressed="${k===reg}">${({sierra:'Highlands',costa:'Coast',selva:'Rainforest'})[k]}<small>${v} L/person/day</small></button>`).join('')}</div>
+<div class="tedr"><div><b id="qqp">0.00</b><span>Qp, L/s</span></div><div><b>1.3</b><span>K1, maximum-day factor</span></div><div><b id="qqm">0.00</b><span>Qmd, L/s</span></div></div>
+<p class="note">The conveyance line is designed for the maximum daily flow Qmd. Reference per-capita allowances for rural areas with flush toilets.</p><button class="btn pri sm" id="qGo">Use this flow in the simulator</button>`;
+const qDes=()=>{const P=+$('qpop').value,qp=P*DOT[reg]/86400,qm=1.3*qp;$('qpv').textContent=P.toLocaleString('en-US')+' people';$('qqp').textContent=fm(qp,2);$('qqm').textContent=fm(qm,2);return qm};
 $('qpop').addEventListener('input',qDes);$('qreg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{reg=b.dataset.r;$('qreg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));qDes()}));
 $('qGo').addEventListener('click',()=>{const q=Math.max(.5,Math.min(6,qDes()));Q=Math.round(q*10)/10;$('Q').value=Q;update();pf.scrollIntoView({behavior:'smooth',block:'center'})});qDes();
 function updSteps(){if(!R)return;const d=D*.0254,A=Math.PI*d*d/4,zf=ZS[NP-1],dn=DIA.find(x=>x[0]===D)[1];
-  steps($('pap'),[['1','Caudal','elegido en el simulador',`Q = ${fm(Q)} L/s`],['2','Tubo',`PVC ${dn} · D = ${fm(d*1000,1)} mm · C = ${CH}`,`A = ${(A*1e4).toFixed(2)} cm²`],['3','Longitud','medida sobre el terreno',`L = ${fm(LREAL,0)} m`],
-   ['4','Pérdida',`hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87)`,`hf = ${fm(R.H,1)} m`,'big'],['5','Velocidad',`V = Q / A`,`V = ${fm(R.V,2)} m/s`,R.V<.6||R.V>3?'warn':'ok'],
-   ['6','Desnivel',`cota captación ${fm(Z0,0)} − cota final ${fm(zf,0)}`,`${fm(Z0-zf,1)} m`],['7','Presión al llegar',`desnivel − pérdida = ${fm(Z0-zf,1)} − ${fm(R.H,1)}`,`${fm(R.pend,1)} m`,R.pend<0?'warn':'big'],['8','Presión máxima',`límite de referencia ${PMAX} m`,`${fm(R.pmax,1)} m`,R.pmax>PMAX?'warn':'ok']])}
+  steps($('pap'),[['1','Flow','picked in the simulator',`Q = ${fm(Q)} L/s`],['2','Pipe',`PVC ${dn} · D = ${fm(d*1000,1)} mm · C = ${CH}`,`A = ${(A*1e4).toFixed(2)} cm²`],['3','Length','measured along the ground',`L = ${fm(LREAL,0)} m`],
+   ['4','Head loss',`hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87)`,`hf = ${fm(R.H,1)} m`,'big'],['5','Velocity',`V = Q / A`,`V = ${fm(R.V,2)} m/s`,R.V<.6||R.V>3?'warn':'ok'],
+   ['6','Elevation drop',`intake elevation ${fm(Z0,0)} − end elevation ${fm(zf,0)}`,`${fm(Z0-zf,1)} m`],['7','Pressure at the end',`elevation drop − head loss = ${fm(Z0-zf,1)} − ${fm(R.H,1)}`,`${fm(R.pend,1)} m`,R.pend<0?'warn':'big'],['8','Maximum pressure',`reference limit ${PMAX} m`,`${fm(R.pmax,1)} m`,R.pmax>PMAX?'warn':'ok']])}
 /* la idea: la energía de cada punto = cota + presión + lo perdido */
 idea($('idea'),[
- ['La energía viene de la altura','El agua en la captación está más alta que el pueblo. Esa diferencia de altura es toda la energía que tiene para moverse. En una línea por gravedad no hay bomba que la empuje: si la energía se acaba antes de llegar, el agua no llega.'],
- ['En cada punto la energía se reparte','En cualquier punto del tubo, la energía del agua es la suma de su altura (la cota), su <b>presión</b> y lo que ya perdió por el camino. La suma siempre da la cota de la captación: es la conservación de la energía de Bernoulli. Mira las barras de la figura.'],
- ['El tubo cobra un peaje por fricción','El agua roza las paredes del tubo y pierde energía en cada metro. Esa <b>pérdida de carga</b> crece mucho con el caudal y baja mucho con el diámetro. La fórmula de Hazen-Williams la calcula con el caudal, el diámetro, la longitud y el material.'],
- ['La presión es lo que sobra','Si dibujas la energía disponible a lo largo del recorrido sale la <b>línea de energía</b>, que baja con la pérdida. La presión es la distancia entre esa línea y el tubo. Si la línea pasa por debajo del tubo, en ese tramo el agua no pasa.'],
- ['Elegir el tubo es buscar el equilibrio','Un tubo chico pierde mucha energía y el agua no llega. Uno muy grande cuesta más y el agua va tan lenta que deja sedimentos. Se busca el diámetro que llega con presión y con una velocidad entre 0.6 y 3 m/s, sin pasar la presión que aguanta el tubo.']],
- [['Ver si el agua llega','Saber al instante si la línea de energía queda sobre el tubo en todo el recorrido.'],['Elegir el diámetro con criterio','Comparar pérdida, velocidad y presión de cada diámetro para el mismo caudal.'],['Partir de la demanda real','Llegar al caudal desde la población y la dotación, como se hace en un expediente.'],['Detectar problemas a tiempo','Ver dónde la presión es muy alta y hace falta una cámara rompe presión.']],'La energía en cinco puntos del tubo');
-{const F=$('ideaF');F.innerHTML=`<canvas id="ecv" width="1040" height="600" style="width:100%;height:auto;display:block;border-radius:12px" role="img" aria-label="Animación: el agua baja por el tubo desde la captación hasta el reservorio; los piezómetros muestran la presión y una gota lleva su cuenta de energía"></canvas><label class="sl" style="margin-top:10px">Caudal <b id="eqv">2.0 L/s</b><input type="range" id="eQ" min="0" max="5" step="0.1" value="2" aria-label="Caudal en la figura"></label><p class="note" id="eN"></p>`;
+ ['The energy comes from height','The water at the intake sits higher than the village. That height difference is all the energy it has to move. In a gravity line there\'s no pump pushing it: if the energy runs out before the end, the water doesn\'t arrive.'],
+ ['At every point the energy is split up','At any point in the pipe, the water\'s energy is the sum of its height (the elevation), its <b>pressure</b> and what it has already lost along the way. That sum always equals the intake elevation: it\'s Bernoulli\'s conservation of energy (the velocity head is tiny here, so it\'s left out). Check the bars in the figure.'],
+ ['The pipe charges a friction toll','The water rubs against the pipe walls and loses energy every meter. That <b>head loss</b> grows a lot with flow and drops a lot with diameter. The Hazen-Williams formula calculates it from the flow, the diameter, the length and the material.'],
+ ['Pressure is what\'s left over','If you plot the available energy along the route you get the <b>hydraulic grade line</b>, which drops with the head loss. The pressure is the distance between that line and the pipe. Where the line dips below the pipe, the water doesn\'t get through.'],
+ ['Choosing the pipe is about balance','A small pipe loses a lot of energy and the water doesn\'t arrive. A very big one costs more and the water moves so slowly it leaves sediment. You look for the diameter that arrives with pressure and a velocity between 0.6 and 3 m/s, without going over the pressure the pipe can handle.']],
+ [['See whether the water arrives','Know instantly whether the hydraulic grade line stays above the pipe along the whole route.'],['Pick the diameter with good reasons','Compare head loss, velocity and pressure for each diameter at the same flow.'],['Start from real demand','Get the flow from the population and the per-capita allowance, the way it\'s done in a design report.'],['Catch problems early','See where the pressure is too high and a pressure-break chamber is needed.']],'The energy at five points along the pipe');
+{const F=$('ideaF');F.innerHTML=`<canvas id="ecv" width="1040" height="600" style="width:100%;height:auto;display:block;border-radius:12px" role="img" aria-label="Animation: water flows down the pipe from the intake to the reservoir; the piezometers show the pressure and a drop keeps track of its energy"></canvas><label class="sl" style="margin-top:10px">Flow <b id="eqv">2.0 L/s</b><input type="range" id="eQ" min="0" max="5" step="0.1" value="2" aria-label="Flow in the figure"></label><p class="note" id="eN"></p>`;
  const cv=$('ecv'),x=cv.getContext('2d'),Wc=1040,Hc=600,dd=2,PL=60,PR=760,BY=520,TOP=70,PTS=[250,550,850,1150,1450];
  const zmin=()=>Math.min(...TER.map(t=>t[1]))-12,sxp=d=>PL+d/LT*(PR-PL),syp=z=>BY-(z-zmin())/(Z0+8-zmin())*(BY-TOP);
  const st={q:2,H:0,V:0,neg:-1,drops:Array.from({length:46},(_,k)=>k/46),g:0,t0:null};
  const set=()=>{st.q=+$('eQ').value;st.H=hf(Math.max(st.q,1e-6),dd,LREAL);st.V=vel(st.q,dd);$('eqv').textContent=fm(st.q)+' L/s';
    let neg=-1;for(let d=0;d<=LT;d+=10){if(Z0-st.H*d/LT-zAt(d)<0){neg=d;break}}st.neg=neg;
-   $('eN').textContent=st.q===0?'Sin caudal no hay pérdida: la línea de energía queda horizontal y toda la energía es presión.':neg>=0?`Con ${fm(st.q)} L/s el tubo de 2" pierde ${fm(st.H,1)} m: la línea de energía cae debajo del tubo cerca de 0+${String(neg).padStart(3,'0')} y el agua no llega. Hay que bajar el caudal o usar un tubo más grande.`:`Con ${fm(st.q)} L/s el tubo de 2" pierde ${fm(st.H,1)} m en todo el recorrido. La gota baja a ${fm(st.V,2)} m/s, y en cada punto cota + presión + pérdida suman ${Z0} m.`};
+   $('eN').textContent=st.q===0?'With no flow there\'s no loss: the hydraulic grade line stays flat and all the energy is pressure.':neg>=0?`With ${fm(st.q)} L/s the 2" pipe loses ${fm(st.H,1)} m: the hydraulic grade line drops below the pipe around 0+${String(neg).padStart(3,'0')} and the water doesn't arrive. You need less flow or a bigger pipe.`:`With ${fm(st.q)} L/s the 2" pipe loses ${fm(st.H,1)} m over the whole route. The drop moves at ${fm(st.V,2)} m/s, and at every point elevation + pressure + loss add up to ${Z0} m.`};
  const frame=(now)=>{requestAnimationFrame(frame);if(!cv.isConnected)return;const r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(st.t0===null)st.t0=now||0;const dt=Math.min(.05,((now||0)-(st.lt||now||0))/1000);st.lt=now||0;
    const zm=zmin();/* cielo y cerros */const sk=x.createLinearGradient(0,0,0,Hc);sk.addColorStop(0,'#9cc6e6');sk.addColorStop(.7,'#e6eef2');x.fillStyle=sk;x.fillRect(0,0,Wc,Hc);
    x.fillStyle='#b9c8cf';x.beginPath();x.moveTo(0,Hc);for(let i=0;i<=40;i++){const X=i/40*Wc;x.lineTo(X,190-60*Math.sin(i*.55)-40*Math.sin(i*1.7+1))}x.lineTo(Wc,Hc);x.fill();
@@ -135,23 +135,23 @@ idea($('idea'),[
    /* terreno del perfil */const gr=x.createLinearGradient(0,TOP,0,Hc);gr.addColorStop(0,'#7c9a52');gr.addColorStop(.25,'#8a7a58');gr.addColorStop(1,'#5f5040');x.fillStyle=gr;x.beginPath();x.moveTo(0,Hc);x.lineTo(0,syp(zAt(0))-6);for(let d=0;d<=LT;d+=20)x.lineTo(sxp(d),syp(zAt(d)));x.lineTo(Wc,syp(zAt(LT)));x.lineTo(Wc,Hc);x.fill();
    x.strokeStyle='#5d7a3a';x.lineWidth=5;x.beginPath();for(let d=0;d<=LT;d+=20){const X=sxp(d),Y=syp(zAt(d))-1;d?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
    /* nivel estático y línea de energía */x.setLineDash([10,8]);x.strokeStyle='#4d6376';x.lineWidth=2;x.beginPath();x.moveTo(PL-20,syp(Z0));x.lineTo(PR+20,syp(Z0));x.stroke();x.setLineDash([]);
-   x.fillStyle='#334a5c';x.font='600 20px Outfit, sans-serif';x.fillText('nivel de la captación: '+Z0+' m',PL,syp(Z0)-12);
+   x.fillStyle='#334a5c';x.font='600 20px Outfit, sans-serif';x.fillText('intake level: '+Z0+' m',PL,syp(Z0)-12);
    st.g=Math.min(1,st.g+dt*.8);const eg=d=>Z0-st.H*d/LT;x.strokeStyle='#0284c7';x.lineWidth=4;x.beginPath();x.moveTo(sxp(0),syp(eg(0)));const de=LT*st.g;x.lineTo(sxp(de),syp(eg(de)));x.stroke();
-   if(st.g>.98){x.fillStyle='#0369a1';x.font='700 20px Outfit, sans-serif';x.fillText('línea de energía',sxp(LT*.62),syp(eg(LT*.62))-14)}
+   if(st.g>.98){x.fillStyle='#0369a1';x.font='700 20px Outfit, sans-serif';x.fillText('hydraulic grade line',sxp(LT*.62),syp(eg(LT*.62))-14)}
    /* tubo con el agua corriendo */const PY=d=>syp(zAt(d))-9;x.lineCap='round';x.strokeStyle='#ecebe4';x.lineWidth=16;x.beginPath();for(let d=0;d<=LT;d+=20){d?x.lineTo(sxp(d),PY(d)):x.moveTo(sxp(d),PY(d))}x.stroke();
    const lim=st.neg>=0?st.neg:LT;x.strokeStyle='#2f8fd0';x.lineWidth=9;x.beginPath();for(let d=0;d<=lim;d+=20){d?x.lineTo(sxp(d),PY(d)):x.moveTo(sxp(d),PY(d))}x.stroke();x.lineCap='butt';
    const spd=RM?0:(st.q?Math.max(.03,st.V*.05):0);st.drops=st.drops.map(v=>{let n=v+spd*dt;if(n*LT>lim)n=0;return n});x.fillStyle='#e0f2fe';st.drops.forEach(v=>{const d=v*LT;x.beginPath();x.arc(sxp(d),PY(d),2.6,0,7);x.fill()});
-   /* captación y reservorio */const cx0=sxp(0),cy0=syp(zAt(0));x.fillStyle='#b8b4aa';x.fillRect(cx0-46,cy0-46,52,40);x.fillStyle='#38bdf8';x.fillRect(cx0-40,cy0-36,40,24);x.fillStyle='#334a5c';x.font='700 18px Outfit, sans-serif';x.fillText('captación',cx0-50,cy0-56);
-   const rx=sxp(LT),ry=syp(zAt(LT));x.fillStyle='#b8b4aa';x.fillRect(rx-10,ry-58,92,52);x.fillStyle='#38bdf8';const fill=st.neg>=0?.15:.35+.5*((now/4000)%1);x.fillRect(rx-4,ry-12-40*fill,80,40*fill);x.fillStyle='#334a5c';x.fillText('reservorio',rx-8,ry-66);
+   /* captación y reservorio */const cx0=sxp(0),cy0=syp(zAt(0));x.fillStyle='#b8b4aa';x.fillRect(cx0-46,cy0-46,52,40);x.fillStyle='#38bdf8';x.fillRect(cx0-40,cy0-36,40,24);x.fillStyle='#334a5c';x.font='700 18px Outfit, sans-serif';x.fillText('intake',cx0-50,cy0-56);
+   const rx=sxp(LT),ry=syp(zAt(LT));x.fillStyle='#b8b4aa';x.fillRect(rx-10,ry-58,92,52);x.fillStyle='#38bdf8';const fill=st.neg>=0?.15:.35+.5*((now/4000)%1);x.fillRect(rx-4,ry-12-40*fill,80,40*fill);x.fillStyle='#334a5c';x.fillText('reservoir',rx-8,ry-66);
    /* piezómetros */PTS.forEach(d=>{const X=sxp(d),yb=PY(d),pr=eg(d)-zAt(d),yt=syp(zAt(d)+Math.max(0,pr))-9;x.fillStyle='rgba(255,255,255,.55)';x.fillRect(X-6,syp(Z0+2),12,yb-syp(Z0+2));x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.strokeRect(X-6,syp(Z0+2),12,yb-syp(Z0+2));
-     const ok=pr>=0&&d<lim;x.fillStyle=ok?'#38bdf8':'#fca5a5';x.fillRect(X-5,ok?yt:yb-4,10,ok?yb-yt:4);x.fillStyle=ok?'#0b2235':'#dc2626';x.font='700 19px Source Code Pro, monospace';x.textAlign='center';x.fillText(ok?fm(pr,0)+' m':'no llega',X,syp(Z0+2)-10);x.textAlign='left'});
+     const ok=pr>=0&&d<lim;x.fillStyle=ok?'#38bdf8':'#fca5a5';x.fillRect(X-5,ok?yt:yb-4,10,ok?yb-yt:4);x.fillStyle=ok?'#0b2235':'#dc2626';x.font='700 19px Source Code Pro, monospace';x.textAlign='center';x.fillText(ok?fm(pr,0)+' m':'doesn\'t arrive',X,syp(Z0+2)-10);x.textAlign='left'});
    /* la gota y su cuenta de energía */const gv=((now/1000)*.07)%1,gd=Math.min(lim,gv*LT),gx=sxp(gd),gy=PY(gd);x.fillStyle='#0ea5e9';x.beginPath();x.arc(gx,gy,10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
    const z=zAt(gd),lost=st.H*gd/LT,pr=Math.max(0,Z0-z-lost),BX=835,BW=70,bt=syp(Z0);x.fillStyle='rgba(255,255,255,.82)';rr(x,812,TOP-44,214,BY-TOP+70,14);x.fill();
-   x.fillStyle='#0b2235';x.font='700 20px Outfit, sans-serif';x.fillText('La gota en 0+'+String(Math.round(gd/10)*10).padStart(3,'0'),826,TOP-16);
+   x.fillStyle='#0b2235';x.font='700 20px Outfit, sans-serif';x.fillText('The drop at 0+'+String(Math.round(gd/10)*10).padStart(3,'0'),826,TOP-16);
    const yz=syp(z),yp=syp(z+pr);x.fillStyle='#c9b48c';x.fillRect(BX,yz,BW,BY-yz);x.fillStyle='#38bdf8';x.fillRect(BX,yp,BW,yz-yp);x.fillStyle='#f59e0b';x.fillRect(BX,bt,BW,yp-bt);
-   x.font='600 17px Outfit, sans-serif';[['pérdida',lost,'#b45309',(bt+yp)/2],['presión',pr,'#0369a1',(yp+yz)/2],['cota',z,'#6b5a3a',(yz+BY)/2]].forEach(([n,v,c,y])=>{x.fillStyle=c;x.fillText(n,BX+BW+10,y);x.font='700 17px Source Code Pro, monospace';x.fillText(fm(v,1)+' m',BX+BW+10,y+20);x.font='600 17px Outfit, sans-serif'});
+   x.font='600 17px Outfit, sans-serif';[['loss',lost,'#b45309',(bt+yp)/2],['pressure',pr,'#0369a1',(yp+yz)/2],['elevation',z,'#6b5a3a',(yz+BY)/2]].forEach(([n,v,c,y])=>{x.fillStyle=c;x.fillText(n,BX+BW+10,y);x.font='700 17px Source Code Pro, monospace';x.fillText(fm(v,1)+' m',BX+BW+10,y+20);x.font='600 17px Outfit, sans-serif'});
    x.strokeStyle='#0b2235';x.setLineDash([4,4]);x.beginPath();x.moveTo(gx,gy);x.lineTo(BX,yp);x.stroke();x.setLineDash([]);
-   x.fillStyle='#4d6376';x.font='500 16px Outfit, sans-serif';x.fillText('suman '+Z0+' m',826,BY+20)};
+   x.fillStyle='#4d6376';x.font='500 16px Outfit, sans-serif';x.fillText('total '+Z0+' m',826,BY+20)};
  $('eQ').addEventListener('input',()=>{set();st.g=0});set();requestAnimationFrame(frame)}
 update();
 onView(pf,()=>{shownHg=null;update()});
@@ -325,21 +325,21 @@ start3D(()=>heroScene($('heroStage'),(o,u)=>{
   const clo=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.1,16),STD(0x1f6fb5,{roughness:.5}));clo.position.set(rc.x+.12,rc.y+.41,.12);o.add(clo);
   /* recorrido: la cámara se acerca a cada parte y muestra sus nombres */
   const st=$('heroStage'),bar=document.createElement('div');bar.className='tour';st.appendChild(bar);bar.addEventListener('pointerdown',e=>e.stopPropagation());
-  const yl=x=>hy(zAt(x));const cp0=u.cap.position;const STOPS=[['Todo',null,null,'El agua aflora en la ladera, baja por gravedad hasta el reservorio, que está arriba y fuera del pueblo, y de ahí la aducción la lleva a la red.'],
-   ['Captación',[cp0.x+.05,cp0.y+.06,cp0.z-.05],[.8,.62,1.2],'El agua sale entre las rocas. Las aletas la guían a la cámara húmeda y sale por la canastilla al tubo. Lo que sobra vuelve a la quebrada por el rebose.'],
-   ['Línea',[hx(560),yl(560)+.2,0],[.85,.65,1.9],'El tubo de PVC baja por la ladera. La válvula de aire saca el aire en el punto alto y la de purga limpia el punto bajo. En cada piezómetro el agua sube hasta la línea de energía.'],
-   ['Reservorio',[r0.x+.55,r0.y+.18,0],[1.3,.95,1.9],'El reservorio guarda el agua con el cloro que gotea desde el techo. Tiene tapa sanitaria, ventilación, escalera, caseta de válvulas y un cerco.'],
-   ['Pueblo y red',[VXV-.9,hgt(VXV,.1)+.1,.1],[.3,2.6,4.1],'La aducción baja desde el reservorio y entra a la red. El pueblo está en damero, alrededor de la plaza. Bajo cada calle va la red cerrada con sus válvulas, y de ella sale la conexión de cada casa. Las casas dispersas se sirven con un ramal abierto.']];
+  const yl=x=>hy(zAt(x));const cp0=u.cap.position;const STOPS=[['All',null,null,'Water springs from the hillside and flows by gravity to the reservoir, which sits above and outside the village, and from there the supply line takes it to the network.'],
+   ['Intake',[cp0.x+.05,cp0.y+.06,cp0.z-.05],[.8,.62,1.2],'The water comes out between the rocks. Wing walls guide it into the wet chamber, and it leaves through the strainer basket into the pipe. Any extra goes back to the stream through the overflow.'],
+   ['Pipeline',[hx(560),yl(560)+.2,0],[.85,.65,1.9],'The PVC pipe runs down the hillside. The air valve lets air out at the high point and the drain valve cleans out the low point. In each piezometer the water rises up to the hydraulic grade line.'],
+   ['Reservoir',[r0.x+.55,r0.y+.18,0],[1.3,.95,1.9],'The reservoir stores the water, with chlorine dripping in from the roof. It has a sanitary hatch, ventilation, a ladder, a valve house and a fence.'],
+   ['Village and network',[VXV-.9,hgt(VXV,.1)+.1,.1],[.3,2.6,4.1],'The supply line comes down from the reservoir and enters the network. The village is laid out in a grid around the main square. A looped network runs under every street with its valves, and each house has its own service connection. Scattered houses are served by an open branch line.']];
   bar.innerHTML='<div class="tb">'+STOPS.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s[0]}</button>`).join('')+'</div><p class="tt"></p>';
   const G=STOPS.map(()=>[]);const L=.24,Ls=.055,c1='#0e7490',c2='#0284c7';const co=(g,...a)=>{const r=callout(o,...a);G[g].push(r);return r};
-  co(0,'Captación de ladera',V(cp0.x,cp0.y+.22,cp0.z),V(.5,.75,.3),c1,L);co(0,'Reservorio',V(r0.x+.3,r0.y+.36,0),V(-.3,.85,.3),c1,L);
-  co(0,'Aducción: del reservorio al pueblo',u.adC.getPointAt(.5),V(0,.5,.5),c2,L);co(0,'Pueblo con su red de agua',V(VXV,hgt(VXV,.1)+.4,.1),V(-.2,1.05,-.2),c1,L);co(0,'Piezómetro: la presión',V(hx(550),hy(HG(550)),0),V(.1,.65,.3),c2,L);co(0,'Línea de energía',V(hx(1150),hy(HG(1150)),0),V(.2,.55,.1),c2,L);co(0,'Tubo de PVC',V(hx(1000),hy(zAt(1000))+.05,0),V(.1,-.15,.9),c2,L);
-  const cw0=V(cp0.x,cp0.y,cp0.z);co(1,'Afloramiento entre rocas',cw0.clone().add(V(-.05,.14,-.42)),V(-.12,.2,-.05),c1,Ls);co(1,'Aletas',cw0.clone().add(V(-.2,.12,-.28)),V(-.25,-.02,.15),c1,Ls);co(1,'Cámara húmeda',cw0.clone().add(V(-.06,.14,0)),V(-.2,.14,.2),c1,Ls);
-  co(1,'Cámara seca con válvula',cw0.clone().add(V(0,.13,.27)),V(.02,-.08,.2),c1,Ls);co(1,'Rebose a la quebrada',cw0.clone().add(V(.37,-.04,.25)),V(.18,-.04,.12),c1,Ls);co(1,'Cerco',cw0.clone().add(V(.5,.12,-.15)),V(.12,.18,-.1),c1,Ls);
-  co(2,'Válvula de aire',pAire.clone().add(V(0,.11,0)),V(-.1,.25,.2),c2,.07);co(2,'Válvula de purga',pPurga.clone().add(V(0,.11,0)),V(.05,.25,.2),c2,.07);co(2,'Piezómetro',V(hx(550),hy(HG(550))-.1,0),V(.2,.15,.2),c2,.07);co(2,'Hito 0+400',V(hx(400),yl(400)+.24,.18),V(-.05,-.12,.25),c2,.07);
-  const rr=V(r0.x+.3,r0.y-.06,0);co(3,'Tapa sanitaria',rr.clone().add(V(-.12,.37,-.08)),V(-.25,.2,0),c1,.07);co(3,'Ventilación',rr.clone().add(V(.14,.47,-.15)),V(.1,.22,-.1),c1,.07);co(3,'Clorador por goteo',rr.clone().add(V(.12,.47,.12)),V(.25,.2,.15),c1,.07);
-  co(3,'Caseta de válvulas',rr.clone().add(V(.5,.19,.18)),V(.3,.12,.2),c1,.07);co(3,'Escalera',rr.clone().add(V(-.35,.3,-.12)),V(-.25,.1,0),c1,.07);
-  co(4,'Plaza de armas e iglesia',V(VXV,hgt(VXV,.1)+.5,-.35),V(-.1,.35,0),c1,.1);co(4,'Red cerrada bajo las calles',V(SX[2],py(SX[2],SZ[0]+.4),SZ[0]+.4),V(.3,.3,-.1),c2,.1);co(4,'Válvula de control',V(SX[3],py(SX[3],SZ[1]),SZ[1]),V(.3,.25,.1),c2,.1);co(4,'Conexión de cada casa',conn[5][1].clone(),V(-.3,.3,.2),c2,.1);co(4,'Llega la aducción del reservorio',u.adC.getPointAt(.75),V(-.1,.35,.25),c2,.1);co(4,'Ramal a casas dispersas',dsp[2].clone().add(V(0,.15,0)),V(.1,.3,.1),c2,.1);co(4,'Casas de adobe, ladrillo y calamina',V(SX[1]-.3,py(SX[1],SZ[3]),SZ[3]-.2),V(-.2,.45,.3),c1,.1);
+  co(0,'Hillside spring intake',V(cp0.x,cp0.y+.22,cp0.z),V(.5,.75,.3),c1,L);co(0,'Reservoir',V(r0.x+.3,r0.y+.36,0),V(-.3,.85,.3),c1,L);
+  co(0,'Supply line: reservoir to village',u.adC.getPointAt(.5),V(0,.5,.5),c2,L);co(0,'Village with its water network',V(VXV,hgt(VXV,.1)+.4,.1),V(-.2,1.05,-.2),c1,L);co(0,'Piezometer: the pressure',V(hx(550),hy(HG(550)),0),V(.1,.65,.3),c2,L);co(0,'Hydraulic grade line',V(hx(1150),hy(HG(1150)),0),V(.2,.55,.1),c2,L);co(0,'PVC pipe',V(hx(1000),hy(zAt(1000))+.05,0),V(.1,-.15,.9),c2,L);
+  const cw0=V(cp0.x,cp0.y,cp0.z);co(1,'Spring between the rocks',cw0.clone().add(V(-.05,.14,-.42)),V(-.12,.2,-.05),c1,Ls);co(1,'Wing walls',cw0.clone().add(V(-.2,.12,-.28)),V(-.25,-.02,.15),c1,Ls);co(1,'Wet chamber',cw0.clone().add(V(-.06,.14,0)),V(-.2,.14,.2),c1,Ls);
+  co(1,'Dry chamber with valve',cw0.clone().add(V(0,.13,.27)),V(.02,-.08,.2),c1,Ls);co(1,'Overflow to the stream',cw0.clone().add(V(.37,-.04,.25)),V(.18,-.04,.12),c1,Ls);co(1,'Fence',cw0.clone().add(V(.5,.12,-.15)),V(.12,.18,-.1),c1,Ls);
+  co(2,'Air valve',pAire.clone().add(V(0,.11,0)),V(-.1,.25,.2),c2,.07);co(2,'Drain valve',pPurga.clone().add(V(0,.11,0)),V(.05,.25,.2),c2,.07);co(2,'Piezometer',V(hx(550),hy(HG(550))-.1,0),V(.2,.15,.2),c2,.07);co(2,'Marker 0+400',V(hx(400),yl(400)+.24,.18),V(-.05,-.12,.25),c2,.07);
+  const rr=V(r0.x+.3,r0.y-.06,0);co(3,'Sanitary hatch',rr.clone().add(V(-.12,.37,-.08)),V(-.25,.2,0),c1,.07);co(3,'Ventilation',rr.clone().add(V(.14,.47,-.15)),V(.1,.22,-.1),c1,.07);co(3,'Drip chlorinator',rr.clone().add(V(.12,.47,.12)),V(.25,.2,.15),c1,.07);
+  co(3,'Valve house',rr.clone().add(V(.5,.19,.18)),V(.3,.12,.2),c1,.07);co(3,'Ladder',rr.clone().add(V(-.35,.3,-.12)),V(-.25,.1,0),c1,.07);
+  co(4,'Main square and church',V(VXV,hgt(VXV,.1)+.5,-.35),V(-.1,.35,0),c1,.1);co(4,'Looped network under the streets',V(SX[2],py(SX[2],SZ[0]+.4),SZ[0]+.4),V(.3,.3,-.1),c2,.1);co(4,'Control valve',V(SX[3],py(SX[3],SZ[1]),SZ[1]),V(.3,.25,.1),c2,.1);co(4,'Service connection for each house',conn[5][1].clone(),V(-.3,.3,.2),c2,.1);co(4,'Supply line from the reservoir',u.adC.getPointAt(.75),V(-.1,.35,.25),c2,.1);co(4,'Branch line to scattered houses',dsp[2].clone().add(V(0,.15,0)),V(.1,.3,.1),c2,.1);co(4,'Adobe, brick and tin-roof houses',V(SX[1]-.3,py(SX[1],SZ[3]),SZ[3]-.2),V(-.2,.45,.3),c1,.1);
   const tt=bar.querySelector('.tt');let cur=0,auto=true,t0=0;const cp=new THREE.Vector3(),lk=new THREE.Vector3();let init=false;
   const go=i=>{cur=i;tt.textContent=STOPS[i][3];G.forEach((g,k)=>g.forEach(({lb,ln,d})=>{lb.visible=ln.visible=d.visible=k===i}));bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};go(0);
   bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{auto=false;go(+b.dataset.i)}));

@@ -48,13 +48,13 @@ function drawLine(p,ms=1200){if(RM)return;const L=p.getTotalLength?p.getTotalLen
 /* globo de ayuda para los gráficos */
 const TIP=document.createElement('div');TIP.className='tip';document.body.appendChild(TIP);
 function tip(el,html){const mv=e=>{TIP.innerHTML=typeof html==='function'?html(e):html;TIP.classList.add('on');const x=Math.min(innerWidth-TIP.offsetWidth-8,e.clientX+14);TIP.style.left=x+'px';TIP.style.top=(e.clientY-TIP.offsetHeight-12)+'px'};el.addEventListener('pointerenter',mv);el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',()=>TIP.classList.remove('on'))}
-function idea(el,blocks,goals,figTitle){el.innerHTML=`<div class="idea"><div class="tx">${blocks.map(([t,d],i)=>`<article><span class="no">${String(i+1).padStart(2,'0')}</span><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')}</div><div class="fig panel"><div class="ph"><h3>${figTitle||'Míralo en acción'}</h3></div><div id="${el.id}F"></div></div></div>`+(goals?`<h3 class="gh">Qué quiero lograr</h3><div class="goals">${goals.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`:'')}
+function idea(el,blocks,goals,figTitle){el.innerHTML=`<div class="idea"><div class="tx">${blocks.map(([t,d],i)=>`<article><span class="no">${String(i+1).padStart(2,'0')}</span><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')}</div><div class="fig panel"><div class="ph"><h3>${figTitle||'See it in action'}</h3></div><div id="${el.id}F"></div></div></div>`+(goals?`<h3 class="gh">What I want to achieve</h3><div class="goals">${goals.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`:'')}
 function steps(el,rows){el.innerHTML=rows.map(([k,lab,expr,val,tone])=>`<div class="srow${tone?' '+tone:''}"><span class="k">${k}</span><span class="l">${lab}</span><span class="e">${expr}</span><b class="v">${val}</b></div>`).join('')}
 function cards(el,list){el.innerHTML=list.map(([ic,t,d],i)=>`<article class="card"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
-function summary(el,[p,s,r],keys,stack){el.innerHTML=[['El problema',p],['La solución',s],['El resultado',r]].map(([lb,[t,d]],i)=>`<article class="${i===2?'res':''}"><span class="lbl">${lb}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+function summary(el,[p,s,r],keys,stack){el.innerHTML=[['The problem',p],['The solution',s],['The result',r]].map(([lb,[t,d]],i)=>`<article class="${i===2?'res':''}"><span class="lbl">${lb}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
   const k=$('keys'),st=$('stack');if(st)st.remove();
-  if(k)k.outerHTML=`<div class="ficha"><div><h4>Lo principal</h4><div class="keys">${(keys||[]).map(x=>`<div>${x}</div>`).join('')}</div></div><div><h4>Hecho con</h4><div class="stack">${(stack||[]).map(x=>`<span>${x}</span>`).join('')}</div></div></div>`}
+  if(k)k.outerHTML=`<div class="ficha"><div><h4>Key points</h4><div class="keys">${(keys||[]).map(x=>`<div>${x}</div>`).join('')}</div></div><div><h4>Built with</h4><div class="stack">${(stack||[]).map(x=>`<span>${x}</span>`).join('')}</div></div></div>`}
 function stats(el,list){el.innerHTML=list.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   [...el.children].forEach((d,i)=>{const b=d.querySelector('b'),m=/^(\D*)(\d+)(\D*)$/.exec(list[i][0]);if(m&&!RM)onView(d,()=>{const [,a,n,z]=m;countUp(b,+n,1200,v=>a+Math.round(v)+z)})})}
 /* barra superior: secciones y progreso de lectura */
@@ -64,17 +64,17 @@ function topbar(){const tl=$('tl');document.querySelectorAll('[data-go]').forEac
   addEventListener('scroll',upd,{passive:true});upd()}
 /* flujo paso a paso: avanza solo mientras se ve, con controles */
 function flow(el,det,steps,dur=5200){
-  el.innerHTML=steps.map(([ic,lb],i)=>`<button class="st" data-i="${i}"><span class="dot">${icon(ic)}</span><span><span class="n">PASO ${String(i+1).padStart(2,'0')}</span><span class="lb">${lb}</span></span></button>`).join('');
-  det.innerHTML=`<div class="fbody"></div><div class="fbar"><i></i></div><div class="fctl"><button class="btn sm" data-a="-1" aria-label="Paso anterior">←</button><button class="btn sm" data-a="p">Pausar</button><button class="btn sm" data-a="1" aria-label="Paso siguiente">→</button></div>`;
+  el.innerHTML=steps.map(([ic,lb],i)=>`<button class="st" data-i="${i}"><span class="dot">${icon(ic)}</span><span><span class="n">STEP ${String(i+1).padStart(2,'0')}</span><span class="lb">${lb}</span></span></button>`).join('');
+  det.innerHTML=`<div class="fbody"></div><div class="fbar"><i></i></div><div class="fctl"><button class="btn sm" data-a="-1" aria-label="Previous step">←</button><button class="btn sm" data-a="p">Pause</button><button class="btn sm" data-a="1" aria-label="Next step">→</button></div>`;
   const body=det.querySelector('.fbody'),bar=det.querySelector('.fbar i'),pb=det.querySelector('[data-a=p]');
   let cur=0,play=!RM,vis=false,timer=null;
   bar.parentElement.style.setProperty('--dur',dur+'ms');
   const sched=()=>{clearTimeout(timer);bar.classList.remove('run');void bar.offsetWidth;if(play&&vis){bar.classList.add('run');timer=setTimeout(()=>show((cur+1)%steps.length),dur)}};
   const show=i=>{cur=i;[...el.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
-    body.innerHTML=`<div class="fade"><div class="fbig"><span class="bi">${icon(steps[i][0])}</span><div><span class="fstep">Paso ${i+1} de ${steps.length}</span><h3>${steps[i][1]}</h3></div></div><p style="margin-top:14px">${steps[i][2]}</p></div>`;sched()};
+    body.innerHTML=`<div class="fade"><div class="fbig"><span class="bi">${icon(steps[i][0])}</span><div><span class="fstep">Step ${i+1} of ${steps.length}</span><h3>${steps[i][1]}</h3></div></div><p style="margin-top:14px">${steps[i][2]}</p></div>`;sched()};
   [...el.children].forEach((b,k)=>b.addEventListener('click',()=>show(k)));
-  det.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;if(a==='p'){play=!play;pb.textContent=play?'Pausar':'Seguir';sched()}else show((cur+(+a)+steps.length)%steps.length)}));
-  if(RM){play=false;pb.textContent='Seguir'}
+  det.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;if(a==='p'){play=!play;pb.textContent=play?'Pause':'Resume';sched()}else show((cur+(+a)+steps.length)%steps.length)}));
+  if(RM){play=false;pb.textContent='Resume'}
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;sched()},{threshold:.3}).observe(el);
   show(0);
 }
@@ -218,8 +218,8 @@ function heroScene(el,build,anim,opt={}){
   const turn=new THREE.Group();S.add(turn);
   if(!opt.noPed&&!opt.world){const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.32,.2,64),STD(TH.ped,{roughness:.35,metalness:.6}));ped.position.y=-.1;turn.add(ped)}
   if(opt.room)studio(turn,opt.room);const DEV=(opt.screens||[]).map(d=>liveDevice(turn,d));const o=new THREE.Group();o.scale.setScalar(opt.scale||1.25);turn.add(o);const u={S,C:Cm,R};build(o,u);shadows(turn);
-  const pb=document.createElement('button');pb.className='pause3d';pb.type='button';pb.textContent='Pausar';pb.setAttribute('aria-pressed','false');el.appendChild(pb);
-  pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.addEventListener('click',e=>{e.stopPropagation();RM=!RM;pb.textContent=RM?'Reanudar':'Pausar';pb.setAttribute('aria-pressed',RM)});
+  const pb=document.createElement('button');pb.className='pause3d';pb.type='button';pb.textContent='Pause';pb.setAttribute('aria-pressed','false');el.appendChild(pb);
+  pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.addEventListener('click',e=>{e.stopPropagation();RM=!RM;pb.textContent=RM?'Resume':'Pause';pb.setAttribute('aria-pressed',RM)});
   let drag=null,ry=opt.ry||0,vy=0,tx=0,ty=0,cx=0,cy=0;
   el.addEventListener('pointerdown',e=>{drag=e.clientX;el.style.cursor='grabbing'});
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;if(drag!==null){vy=(e.clientX-drag)*.008;ry+=vy;drag=e.clientX}});

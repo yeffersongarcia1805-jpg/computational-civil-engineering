@@ -1,33 +1,33 @@
 Object.assign(TH,{acc:'#ff8a65',accHex:0xff5a36,sub:'#ffb020',grid1:0x4a2a20,grid2:0x231511,star:0xc1b7b0,ped:0x1c1512,ink:'#f6f2ef',font:'Sora'});
-cap3d('El sismo nace en el epicentro. Primero llega la onda P, que mueve poco, y después la onda S, que sacude fuerte. Cuando la onda pasa, el suelo, las calles, los árboles y los autos se mueven con ella, y los autos frenan. Cada edificio se sacude según su distancia y su periodo, y se pone rojo cuando se deforma más. Si se deforma mucho aparece el daño que se ve en sismos reales: fisuras, grietas en X entre ventanas, vidrios rotos, concreto descascarado y, en el peor caso, el primer piso que cede. El espectro de la izquierda se arma en vivo: guarda la aceleración máxima que sintió un edificio de cada periodo, con 5 % de amortiguamiento. El movimiento está exagerado para que se vea.');
-stats($('stats'),[['4','zonas sísmicas'],['4','perfiles de suelo, S0 a S3'],['3','categorías de uso, A, B y C'],['5','sistemas estructurales']]);
-summary($('sum'),[['Las tablas de la norma son lentas de cruzar','Para un espectro hay que buscar Z, U, S, Tp, TL y R en tablas distintas, y es fácil equivocarse al cambiar un dato.'],['Todo en una pantalla','Eliges zona, suelo, uso y sistema, y la herramienta arma el espectro con los valores de la norma.'],['Veo el efecto de cada decisión','El espectro, los factores y la fuerza en la base cambian al instante, así entiendo qué pesa más.']],['Zonas 1 a 4 y suelos S0 a S3 (S4 pide estudio especial)','Factor C con sus tres tramos','Compara con el espectro anterior','Cortante en la base al instante'],['JavaScript','SVG','Norma E.030']);
+cap3d('The earthquake starts at the epicenter. First the P wave arrives, which barely moves things, and then the S wave, which shakes hard. As the wave passes, the ground, the streets, the trees and the cars move with it, and the cars brake. Each building shakes according to its distance and its period, and turns red where it deforms the most. If it deforms a lot, you see the kind of damage seen in real earthquakes: hairline cracks, X-shaped cracks between windows, broken glass, spalled concrete and, in the worst case, a collapsing first story. The spectrum on the left builds up live: it records the peak acceleration felt by a building of each period, with 5 % damping. The motion is exaggerated so you can see it.');
+stats($('stats'),[['4','seismic zones'],['4','soil profiles, S0 to S3'],['3','occupancy categories, A, B and C'],['5','structural systems']]);
+summary($('sum'),[['The code tables are slow to cross-check','For one spectrum you have to look up Z, U, S, Tp, TL and R in different tables, and it\'s easy to make a mistake when you change one value.'],['Everything on one screen','You pick the zone, soil, occupancy and system, and the tool builds the spectrum with the values from the code.'],['I see the effect of every choice','The spectrum, the factors and the base shear change instantly, so I can tell what matters most.']],['Zones 1 to 4 and soils S0 to S3 (S4 needs a site-specific study)','C factor with its three branches','Compare with the previous spectrum','Instant base shear'],['JavaScript','SVG','Norma E.030']);
 cards($('cards'),[
- ['globe','Zona y suelo','Toma Z de la zona y S, Tp y TL del tipo de suelo, como en las tablas de la norma.'],
- ['users','Uso del edificio','Aplica el factor U: esencial (A2), importante (B) o común (C). Los hospitales (A1) en zonas 3 y 4 piden aislamiento en la base.'],
- ['layers','Sistema estructural','Usa el coeficiente R₀ del sistema de concreto armado (pórticos, dual, muros, muros de ductilidad limitada) o de albañilería.'],
- ['chart','Dibuja el espectro','Calcula Sa/g para cada periodo y lo dibuja con sus tres tramos.'],
- ['target','Lee cualquier periodo','Mueves el periodo T y ves C y Sa/g en ese punto.'],
- ['bolt','Fuerza en la base','Multiplica Sa/g por el peso sísmico del edificio para estimar la cortante.']]);
+ ['globe','Zone and soil','Takes Z from the zone and S, Tp and TL from the soil type, just like the code tables.'],
+ ['users','Building occupancy','Applies the U factor: essential (A2), important (B) or common (C). Hospitals (A1) in zones 3 and 4 require base isolation.'],
+ ['layers','Structural system','Uses the R₀ coefficient of the reinforced concrete system (frames, dual, walls, limited-ductility walls) or masonry.'],
+ ['chart','Draws the spectrum','Calculates Sa/g for every period and plots it with its three branches.'],
+ ['target','Reads any period','You move the period T and see C and Sa/g at that point.'],
+ ['bolt','Base shear','Multiplies Sa/g by the building\'s seismic weight to estimate the base shear.']]);
 flow($('flow'),$('fdet'),[
- ['globe','Eliges dónde está','La zona da Z: la aceleración máxima del suelo rígido, en g, con 10 % de probabilidad de ser superada en 50 años. Arequipa, Lima y casi toda la costa están en la zona 4, con Z = 0.45; la selva baja está en la zona 1, con Z = 0.10.'],
- ['layers','Eliges el suelo','El tipo de suelo da S, Tp y TL. Un suelo blando amplifica más el movimiento (S mayor) y alarga la meseta del espectro (Tp mayor), así que afecta más a edificios flexibles. S cambia también con la zona: en la zona 4 el suelo S3 vale 1.10 y en la zona 1 vale 2.00.'],
- ['users','Eliges el uso y el sistema','U sube la exigencia: 1.5 para hospitales y estaciones de bomberos, 1.3 para colegios y lugares de reunión, 1.0 para viviendas y oficinas. R la baja según cuánto puede deformarse el sistema sin colapsar: un pórtico dúctil tiene R = 8 y la albañilería, R = 3.'],
- ['chart','Se calcula C','C describe la forma de la curva. Vale 2.5 en la meseta, mientras T es menor que Tp. Entre Tp y TL baja con 1/T, y después de TL baja más rápido, con 1/T². Así, un edificio muy flexible recibe menos aceleración, pero se desplaza más.'],
- ['target','Sale el espectro','Para cada periodo, Sa/g = Z·U·C·S/R. Con el periodo de tu edificio lees su punto, verificas que C/R no sea menor que 0.11 y multiplicas por el peso sísmico P para obtener la cortante en la base V. Finalmente la norma reparte V entre los pisos.']],9000);
+ ['globe','You pick the location','The zone gives Z: the peak ground acceleration on firm soil, in g, with a 10 % chance of being exceeded in 50 years. Arequipa, Lima and almost the whole coast are in zone 4, with Z = 0.45; the lowland jungle is in zone 1, with Z = 0.10.'],
+ ['layers','You pick the soil','The soil type gives S, Tp and TL. Soft soil amplifies the motion more (higher S) and stretches the plateau of the spectrum (higher Tp), so it hits flexible buildings harder. S also changes with the zone: in zone 4 soil S3 is 1.10, and in zone 1 it\'s 2.00.'],
+ ['users','You pick the occupancy and the system','U raises the demand: 1.5 for essential buildings such as hospitals, schools and fire stations, 1.3 for places where many people gather, like cinemas or malls, and 1.0 for homes and offices. R lowers it depending on how much the system can deform without collapsing: a ductile frame has R = 8 and masonry has R = 3.'],
+ ['chart','C is calculated','C describes the shape of the curve. It\'s 2.5 on the plateau, while T is less than Tp. Between Tp and TL it drops with 1/T, and past TL it drops faster, with 1/T². So a very flexible building gets less acceleration, but it moves more.'],
+ ['target','Out comes the spectrum','For each period, Sa/g = Z·U·C·S/R. With your building\'s period you read its point, check that C/R isn\'t below 0.11 and multiply by the seismic weight P to get the base shear V. Finally the code distributes V among the stories.']],9000);
 
 /* ---------- datos de la norma E.030 (2018) ---------- */
 const ZT={1:.10,2:.25,3:.35,4:.45};
 const ST={S0:{1:.8,2:.8,3:.8,4:.8},S1:{1:1,2:1,3:1,4:1},S2:{1:1.6,2:1.2,3:1.15,4:1.05},S3:{1:2,2:1.4,3:1.2,4:1.1}};
 const TPL={S0:[.3,3],S1:[.4,2.5],S2:[.6,2],S3:[1,1.6]};
-const UT={A:1.5,B:1.3,C:1};const CTT={P:35,D:60,M:60,L:60,A:60};const UN={A:'Esencial A2',B:'Importante',C:'Común'};const RN={P:'Pórticos',D:'Dual',M:'Muros',L:'Ductilidad limitada',A:'Albañilería'};
+const UT={A:1.5,B:1.3,C:1};const CTT={P:35,D:60,M:60,L:60,A:60};const UN={A:'Essential A2',B:'Important',C:'Common'};const RN={P:'Frames',D:'Dual',M:'Walls',L:'Limited ductility',A:'Masonry'};
 const RT={P:8,D:7,M:6,L:4,A:3};
 const st={z:4,s:'S2',u:'C',r:'P'};
-const GROUPS=[['Zona sísmica','z',[[1,'Zona 1','Z=0.10'],[2,'Zona 2','Z=0.25'],[3,'Zona 3','Z=0.35'],[4,'Zona 4','Z=0.45']]],
- ['Tipo de suelo','s',[['S0','S0','roca dura'],['S1','S1','roca o rígido'],['S2','S2','intermedio'],['S3','S3','blando']]],
- ['Uso','u',[['A','Esencial A2','U=1.5'],['B','Importante','U=1.3'],['C','Común','U=1.0']]],
- ['Sistema estructural','r',[['P','Pórticos','R=8'],['D','Dual','R=7'],['M','Muros','R=6'],['L','Ductilidad limitada','R=4'],['A','Albañilería','R=3']]]];
-$('ctl').innerHTML=GROUPS.map(([t,k,opts])=>`<div><h4>${t}</h4><div class="seg" style="--n:${opts.length>4?3:opts.length}" data-k="${k}">${opts.map(([v,a,b])=>`<button data-v="${v}" aria-pressed="${st[k]==v}">${a}<small>${b}</small></button>`).join('')}</div></div>`).join('')+'<p class="note" style="margin:0">Pórticos, dual y muros son de concreto armado; albañilería es armada o confinada. Supone una estructura regular (R igual a R₀).</p>';
+const GROUPS=[['Seismic zone','z',[[1,'Zone 1','Z=0.10'],[2,'Zone 2','Z=0.25'],[3,'Zone 3','Z=0.35'],[4,'Zone 4','Z=0.45']]],
+ ['Soil type','s',[['S0','S0','hard rock'],['S1','S1','rock or firm soil'],['S2','S2','medium'],['S3','S3','soft']]],
+ ['Occupancy','u',[['A','Essential A2','U=1.5'],['B','Important','U=1.3'],['C','Common','U=1.0']]],
+ ['Structural system','r',[['P','Frames','R=8'],['D','Dual','R=7'],['M','Muros','R=6'],['L','Ductilidad limitada','R=4'],['A','Masonry','R=3']]]];
+$('ctl').innerHTML=GROUPS.map(([t,k,opts])=>`<div><h4>${t}</h4><div class="seg" style="--n:${opts.length>4?3:opts.length}" data-k="${k}">${opts.map(([v,a,b])=>`<button data-v="${v}" aria-pressed="${st[k]==v}">${a}<small>${b}</small></button>`).join('')}</div></div>`).join('')+'<p class="note" style="margin:0">Frames, dual and walls are reinforced concrete; masonry is reinforced or confined. Assumes a regular structure (R equal to R₀).</p>';
 $('ctl').querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=g.dataset.k;st[k]=k==='z'?+b.dataset.v:b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()})));
 const par=()=>{const Z=ZT[st.z],S=ST[st.s][st.z],[Tp,TL]=TPL[st.s],U=UT[st.u],R=RT[st.r];return{Z,S,Tp,TL,U,R}};
 const Cf=(T,Tp,TL)=>T<Tp?2.5:T<TL?2.5*Tp/T:2.5*Tp*TL/(T*T);
@@ -45,14 +45,14 @@ const curve=svgEl('path',{fill:'none',stroke:'#ff5a36','stroke-width':3.2,'strok
 const vT=svgEl('line',{y1:Y1,y2:Y0,stroke:'#ffb020','stroke-width':1.5,'stroke-dasharray':'3 4'},sp);
 const dot=svgEl('circle',{r:7,fill:'#ffb020',stroke:'#0d0e11','stroke-width':3},sp);
 const lab=svgText(sp,0,0,'',{'font-size':12.5,'font-weight':700,fill:'#ffb020','font-family':'Roboto Mono'});
-svgText(sp,X1,Y0+30,'Periodo T (s)',{'text-anchor':'end','font-size':12,fill:'#9aa1ae'});
+svgText(sp,X1,Y0+30,'Period T (s)',{'text-anchor':'end','font-size':12,fill:'#9aa1ae'});
 svgText(sp,X0,14,'Sa / g',{'font-size':12,'font-weight':700,fill:'#eef0f4'});
 const N=150;const ptsOf=p=>Array.from({length:N+1},(_,i)=>{const T=Math.max(.001,i/N*TM);return[T,Sa(T,p)]});
 const pathOf=a=>a.map(([T,v],i)=>`${i?'L':'M'}${sx(T).toFixed(1)},${sy(v).toFixed(1)}`).join('');
 function drawGrid(){grid.innerHTML='';[0,1,2,3].forEach(T=>{svgEl('line',{x1:sx(T),x2:sx(T),y1:Y1,y2:Y0,stroke:'#2a2e38'},grid);svgText(grid,sx(T),Y0+16,T,{'text-anchor':'middle','font-size':11,fill:'#9aa1ae','font-family':'Roboto Mono'})});
   for(let k=0;k<=4;k++){const v=YM*k/4;svgEl('line',{x1:X0,x2:X1,y1:sy(v),y2:sy(v),stroke:'#2a2e38'},grid);svgText(grid,X0-8,sy(v)+4,v.toFixed(2),{'text-anchor':'end','font-size':11,fill:'#9aa1ae','font-family':'Roboto Mono'})}}
 let curPts=null,prevPts=null;
-function drawZones(p){zones.innerHTML='';[[0,p.Tp,'meseta'],[p.Tp,p.TL,'baja con 1/T'],[p.TL,TM,'baja con 1/T²']].forEach(([a,b,t],i)=>{const r=svgEl('rect',{x:sx(a),y:Y1,width:Math.max(0,sx(Math.min(b,TM))-sx(a)),height:Y0-Y1,fill:['#ff5a36','#ffb020','#5cc8ff'][i],opacity:.05},zones);
+function drawZones(p){zones.innerHTML='';[[0,p.Tp,'plateau'],[p.Tp,p.TL,'drops with 1/T'],[p.TL,TM,'drops with 1/T²']].forEach(([a,b,t],i)=>{const r=svgEl('rect',{x:sx(a),y:Y1,width:Math.max(0,sx(Math.min(b,TM))-sx(a)),height:Y0-Y1,fill:['#ff5a36','#ffb020','#5cc8ff'][i],opacity:.05},zones);
   if(sx(Math.min(b,TM))-sx(a)>60)svgText(zones,(sx(a)+sx(Math.min(b,TM)))/2,Y1+16,t,{'text-anchor':'middle','font-size':11.5,fill:['#ff8a65','#ffb020','#5cc8ff'][i],'font-family':'Roboto Mono'})});
   [[p.Tp,'Tp'],[p.TL,'TL']].forEach(([T,n])=>{svgEl('line',{x1:sx(T),x2:sx(T),y1:Y1,y2:Y0,stroke:'#eef0f4','stroke-dasharray':'2 5',opacity:.5},zones);svgText(zones,sx(T)+4,Y0-8,`${n} = ${T}`,{'font-size':11,fill:'#eef0f4','font-family':'Roboto Mono'})})}
 function update(){
@@ -64,36 +64,36 @@ function update(){
   drawFac();}
 function readT(){updTed();const p=par(),T=+$('T').value,C=Cf(T,p.Tp,p.TL),v=Sa(T,p);$('tv').textContent=T.toFixed(2)+' s';
   vT.setAttribute('x1',sx(T));vT.setAttribute('x2',sx(T));dot.setAttribute('cx',sx(T));dot.setAttribute('cy',sy(v));lab.setAttribute('x',Math.min(sx(T)+10,X1-110));lab.setAttribute('y',sy(v)-12);lab.textContent=`Sa/g = ${v.toFixed(3)}`;
-  $('rc').textContent=C.toFixed(2);$('rs').textContent=v.toFixed(3);$('rz').textContent=T<p.Tp?'meseta':T<p.TL?'1/T':'1/T²';
-  $('nt').innerHTML=C/p.R<.11?'<span class="warn">C/R es menor que 0.11: la norma pide usar al menos 0.11 en el análisis estático.</span>':'Espectro de diseño con fines didácticos, según la Norma E.030 (2018).';
+  $('rc').textContent=C.toFixed(2);$('rs').textContent=v.toFixed(3);$('rz').textContent=T<p.Tp?'plateau':T<p.TL?'1/T':'1/T²';
+  $('nt').innerHTML=C/p.R<.11?'<span class="warn">C/R is below 0.11: the code requires using at least 0.11 in the static analysis.</span>':'Design spectrum for teaching purposes, based on Peru\'s E.030 code (2018).';
   drawFac();drawBld()}
 $('T').addEventListener('input',readT);
 {const pick=e=>{const pt=sp.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sp.getScreenCTM().inverse());const T=Math.max(.05,Math.min(3,(q.x-X0)/(X1-X0)*TM));$('T').value=T.toFixed(2);readT()};sp.style.cursor='crosshair';sp.style.touchAction='none';
  sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);pick(e)});sp.addEventListener('pointermove',e=>{if(e.buttons)pick(e)})}
 /* tu edificio: T = hn / CT (E.030, 28.4.1) */
-$('ted').innerHTML=`<label class="sl">Número de pisos <b id="tn">7</b><input type="range" id="tN" min="1" max="25" step="1" value="7" aria-label="Número de pisos"></label>
-<label class="sl">Altura de cada piso <b id="th">3.0 m</b><input type="range" id="tH" min="2.4" max="4.2" step="0.1" value="3.0" aria-label="Altura de entrepiso"></label>
-<div class="tedr"><div><b id="thn">21.0 m</b><span>altura total hn</span></div><div><b id="tct">35</b><span>CT del sistema</span></div><div><b id="tT">0.60 s</b><span>T = hn / CT</span></div></div>
-<p class="note" id="tnt"></p><button class="btn pri sm" id="tGo">Usar este periodo en el espectro</button>`;
+$('ted').innerHTML=`<label class="sl">Number of stories <b id="tn">7</b><input type="range" id="tN" min="1" max="25" step="1" value="7" aria-label="Number of stories"></label>
+<label class="sl">Story height <b id="th">3.0 m</b><input type="range" id="tH" min="2.4" max="4.2" step="0.1" value="3.0" aria-label="Story height"></label>
+<div class="tedr"><div><b id="thn">21.0 m</b><span>total height hn</span></div><div><b id="tct">35</b><span>system CT</span></div><div><b id="tT">0.60 s</b><span>T = hn / CT</span></div></div>
+<p class="note" id="tnt"></p><button class="btn pri sm" id="tGo">Use this period in the spectrum</button>`;
 function updTed(){const N=+$('tN').value,h=+$('tH').value,hn=N*h,CT=CTT[st.r],T=hn/CT;$('tn').textContent=N;$('th').textContent=h.toFixed(1)+' m';$('thn').textContent=hn.toFixed(1)+' m';$('tct').textContent=CT;$('tT').textContent=T.toFixed(2)+' s';
-  $('tnt').textContent=CT===35?'CT = 35: pórticos de concreto armado sin muros de corte. Si tuviera muros en ascensores y escaleras sería 45.':'CT = 60: '+(st.r==='A'?'edificios de albañilería.':'edificios de concreto armado duales, de muros estructurales o de muros de ductilidad limitada.');return T}
+  $('tnt').textContent=CT===35?'CT = 35: reinforced concrete frames without shear walls. With walls around elevators and stairs it would be 45.':'CT = 60: '+(st.r==='A'?'masonry buildings.':'reinforced concrete buildings with dual systems, structural walls or limited-ductility walls.');return T}
 ['tN','tH'].forEach(id=>$(id).addEventListener('input',updTed));$('tGo').addEventListener('click',()=>{const T=Math.max(.05,Math.min(3,updTed()));$('T').value=T.toFixed(2);readT();sp.scrollIntoView({behavior:'smooth',block:'center'})});
 /* paso a paso con los números de la selección */
 function updSteps(){const p=par(),T=+$('T').value,C=Cf(T,p.Tp,p.TL),v=Sa(T,p),CR=C/p.R,P=+$('P').value,vb=p.Z*p.U*p.S*Math.max(CR,.11);
   const tr=T<p.Tp?[`T = ${T.toFixed(2)} < Tp = ${p.Tp}`,'C = 2.5']:T<p.TL?[`Tp ≤ T < TL · C = 2.5·${p.Tp}/${T.toFixed(2)}`,`C = ${C.toFixed(2)}`]:[`T ≥ TL · C = 2.5·${p.Tp}·${p.TL}/${T.toFixed(2)}²`,`C = ${C.toFixed(2)}`];
-  steps($('pap'),[['1',`Zona ${st.z}`,'tabla 1',`Z = ${p.Z.toFixed(2)}`],['2',`Suelo ${st.s}`,`tablas 3 y 4 · Tp = ${p.Tp} s · TL = ${p.TL} s`,`S = ${p.S.toFixed(2)}`],['3',UN[st.u],'tabla 5',`U = ${p.U.toFixed(1)}`],['4',RN[st.r],'tabla 7 · estructura regular',`R = ${p.R}`],
-   ['5','Factor C',tr[0],tr[1]],['6','Espectro',`${p.Z.toFixed(2)}·${p.U.toFixed(1)}·${C.toFixed(2)}·${p.S.toFixed(2)} / ${p.R}`,`Sa/g = ${v.toFixed(3)}`,'big'],
-   ['7','Mínimo',`C/R = ${CR.toFixed(3)} ${CR>=.11?'≥':'<'} 0.11`,CR>=.11?'cumple':'usa 0.11',CR>=.11?'ok':'warn'],['8','Cortante',`V = ${(vb).toFixed(3)} · ${P} t`,`V = ${Math.round(vb*P)} t`,'big']])}
+  steps($('pap'),[['1',`Zone ${st.z}`,'table 1',`Z = ${p.Z.toFixed(2)}`],['2',`Soil ${st.s}`,`tables 3 and 4 · Tp = ${p.Tp} s · TL = ${p.TL} s`,`S = ${p.S.toFixed(2)}`],['3',UN[st.u],'table 5',`U = ${p.U.toFixed(1)}`],['4',RN[st.r],'table 7 · regular structure',`R = ${p.R}`],
+   ['5','Factor C',tr[0],tr[1]],['6','Spectrum',`${p.Z.toFixed(2)}·${p.U.toFixed(1)}·${C.toFixed(2)}·${p.S.toFixed(2)} / ${p.R}`,`Sa/g = ${v.toFixed(3)}`,'big'],
+   ['7','Minimum',`C/R = ${CR.toFixed(3)} ${CR>=.11?'≥':'<'} 0.11`,CR>=.11?'OK':'use 0.11',CR>=.11?'ok':'warn'],['8','Base shear',`V = ${(vb).toFixed(3)} · ${P} t`,`V = ${Math.round(vb*P)} t`,'big']])}
 
 /* ---------- del peso a la fuerza: edificio que oscila y cadena de factores ---------- */
 const fzc=$('fzc'),fx=fzc.getContext('2d');const FZ={t0:performance.now(),d:null};
 function drawFac(){}
 function drawBld(){const p=par(),T=+$('T').value,C=Cf(T,p.Tp,p.TL),CR0=C/p.R,CR=Math.max(CR0,.11),P=+$('P').value;$('pv').textContent=P+' t';
   const N=Math.max(2,Math.min(15,+(($('tN')||{}).value||7))),k=T<=.5?1:Math.min(2,.75+.5*T),hs=Array.from({length:N},(_,i)=>Math.pow(i+1,k)),sum=hs.reduce((a,b)=>a+b,0),V=p.Z*p.U*p.S*CR*P;
-  const steps=[['P','peso sísmico',null,P,'#9aa1ae'],['× Z',`zona ${st.z}`,p.Z,P*p.Z,'#ff8a65'],['× U',UN[st.u],p.U,P*p.Z*p.U,'#ffb020'],['× C',`T = ${T.toFixed(2)} s`,C,P*p.Z*p.U*C,'#5cc8ff'],['× S',`suelo ${st.s}`,p.S,P*p.Z*p.U*C*p.S,'#7ee0a1'],['÷ R',RN[st.r],p.R,V,'#c9a7ff']];
+  const steps=[['P','seismic weight',null,P,'#9aa1ae'],['× Z',`zone ${st.z}`,p.Z,P*p.Z,'#ff8a65'],['× U',UN[st.u],p.U,P*p.Z*p.U,'#ffb020'],['× C',`T = ${T.toFixed(2)} s`,C,P*p.Z*p.U*C,'#5cc8ff'],['× S',`soil ${st.s}`,p.S,P*p.Z*p.U*C*p.S,'#7ee0a1'],['÷ R',RN[st.r],p.R,V,'#c9a7ff']];
   if(CR0<.11)steps[5][1]+=' · usa C/R = 0.11';
   FZ.d={p,T,C,CR,P,N,k,hs,sum,V,steps};FZ.t0=performance.now();updSteps();
-  $('fzN').textContent=`La cortante en la base es V = ${Math.round(V)} t. Arriba la fuerza es mayor (${Math.round(V*hs[N-1]/sum)} t en el piso ${N}) porque ese piso se mueve más${k>1?` y, como T > 0.5 s, la norma usa k = ${k.toFixed(2)}`:''}.`}
+  $('fzN').textContent=`The base shear is V = ${Math.round(V)} t. The force is bigger near the top (${Math.round(V*hs[N-1]/sum)} t at story ${N}) because that story moves more${k>1?` and, since T > 0.5 s, the code uses k = ${k.toFixed(2)}`:''}.`}
 $('P').addEventListener('input',drawBld);$('fzR').addEventListener('click',()=>{FZ.t0=performance.now()});
 if($('tN'))$('tN').addEventListener('input',drawBld);
 (function fzLoop(now){requestAnimationFrame(fzLoop);const d=FZ.d;if(!d)return;const r=fzc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){FZ.hid=1;return}if(FZ.hid){FZ.hid=0;FZ.t0=now}
@@ -114,17 +114,17 @@ if($('tN'))$('tN').addEventListener('input',drawBld);
     if(i===d.N-1||i===0){x.fillStyle='#ffb020';x.font='600 19px Roboto Mono, monospace';x.textAlign=dir<0?'left':'right';x.fillText(Math.round(Fi)+' t',dir<0?Math.min(498,ax+20+L):Math.max(60,ax-20-L),ay-12);x.textAlign='left'}}
   /* cortante en la base */const dirB=sw>=0?1:-1;x.strokeStyle='#ffb020';x.lineWidth=6;x.beginPath();const bx0=BX+BW/2,by=GY+30;x.moveTo(bx0-dirB*110,by);x.lineTo(bx0+dirB*110,by);x.stroke();x.fillStyle='#ffb020';x.beginPath();x.moveTo(bx0+dirB*126,by);x.lineTo(bx0+dirB*104,by-12);x.lineTo(bx0+dirB*104,by+12);x.fill();
   x.font='700 22px Sora, sans-serif';x.textAlign='center';x.fillText('V = '+Math.round(d.V)+' t',bx0,by+40);x.textAlign='left';
-  x.fillStyle='#9aa1ae';x.font='500 17px Roboto Mono, monospace';x.fillText(d.N+' pisos · T = '+d.T.toFixed(2)+' s',20,30);x.fillText('cámara lenta: 5 veces más despacio',20,54);
-  /* cadena de factores */const CX=600,CW=500,rowH=74,Y0=80,maxV=Math.max(...d.steps.map(s=>s[3]))*1.05;x.fillStyle='#e9ecf1';x.font='700 24px Sora, sans-serif';x.fillText('De peso a fuerza',CX,44);
+  x.fillStyle='#9aa1ae';x.font='500 17px Roboto Mono, monospace';x.fillText(d.N+' stories · T = '+d.T.toFixed(2)+' s',20,30);x.fillText('slow motion: 5 times slower',20,54);
+  /* cadena de factores */const CX=600,CW=500,rowH=74,Y0=80,maxV=Math.max(...d.steps.map(s=>s[3]))*1.05;x.fillStyle='#e9ecf1';x.font='700 24px Sora, sans-serif';x.fillText('From weight to force',CX,44);
   d.steps.forEach((s,i)=>{const t0=RM?-9:.6+i*1.6,v=Math.max(0,Math.min(1,(el-t0)/1.1)),prev=i?d.steps[i-1][3]:0,val=prev+(s[3]-prev)*ease(v),y=Y0+i*rowH,on=el>=t0;
     x.globalAlpha=on?1:.28;x.fillStyle=s[4];x.font='800 24px Roboto Mono, monospace';x.fillText(s[0],CX,y+30);x.fillStyle='#9aa1ae';x.font='500 15px Roboto Mono, monospace';x.fillText(s[1].slice(0,26),CX,y+52);
     x.fillStyle='#1b1e25';rr(x,CX+150,y+10,CW-230,28,14);x.fill();x.fillStyle=s[4];rr(x,CX+150,y+10,Math.max(28,(CW-230)*(on?val:0)/maxV),28,14);x.fill();
     x.fillStyle='#eef0f4';x.font='600 19px Roboto Mono, monospace';x.textAlign='right';x.fillText((s[2]===null?'':(s[2]<1?s[2].toFixed(2):s[2].toFixed(s[2]%1?2:0))+' → ')+Math.round(on?val:0)+' t',CX+CW,y+31);x.textAlign='left';x.globalAlpha=1});
   const fin=RM?1:Math.max(0,Math.min(1,(el-(.6+6*1.6))/.8));if(fin>0){x.globalAlpha=fin;x.fillStyle='rgba(255,90,54,.14)';rr(x,CX,Y0+6*rowH+6,CW,70,14);x.fill();x.strokeStyle='#ff5a36';x.lineWidth=2;x.stroke();
-    x.fillStyle='#ff5a36';x.font='800 30px Sora, sans-serif';x.fillText('V = '+Math.round(d.V)+' t',CX+20,Y0+6*rowH+52);x.fillStyle='#c9ced8';x.font='500 16px Roboto Mono, monospace';x.fillText('lo que debe resistir la base',CX+240,Y0+6*rowH+48);x.globalAlpha=1}
+    x.fillStyle='#ff5a36';x.font='800 30px Sora, sans-serif';x.fillText('V = '+Math.round(d.V)+' t',CX+20,Y0+6*rowH+52);x.fillStyle='#c9ced8';x.font='500 16px Roboto Mono, monospace';x.fillText('what the base has to resist',CX+240,Y0+6*rowH+48);x.globalAlpha=1}
   if(!RM&&el>20)FZ.t0=now})();
 /* tu edificio que oscila con su periodo y la huella de su movimiento */
-{const tc=document.createElement('canvas');tc.width=760;tc.height=440;tc.className='tcv';tc.setAttribute('role','img');tc.setAttribute('aria-label','Tu edificio oscila con su periodo; a la derecha queda la huella del movimiento de la azotea');$('tnt').before(tc);const cx=tc.getContext('2d'),hist=[];let last=0;
+{const tc=document.createElement('canvas');tc.width=760;tc.height=440;tc.className='tcv';tc.setAttribute('role','img');tc.setAttribute('aria-label','Your building sways with its period; on the right you can see the trace of the roof\'s motion');$('tnt').before(tc);const cx=tc.getContext('2d'),hist=[];let last=0;
  (function loop(now){requestAnimationFrame(loop);const r=tc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const t=(now||0)/1000,dt=Math.min(.05,t-(last||t));last=t;
   const N=+$('tN').value,h=+$('tH').value,hn=N*h,T=hn/CTT[st.r],p=par(),sa=Sa(Math.min(3,T),p),w=2*Math.PI/T,u=RM?0:Math.sin(t*w),A=Math.min(50,12+sa*120),W=760,H=440,GY=400;
   cx.fillStyle='#0f1218';cx.fillRect(0,0,W,H);cx.fillStyle='#3a3127';cx.fillRect(0,GY,300,H-GY);cx.fillStyle='#5b5f68';cx.fillRect(0,GY-5,300,6);
@@ -133,8 +133,8 @@ if($('tN'))$('tN').addEventListener('input',drawBld);
   cx.strokeStyle='#5cc8ff';cx.lineWidth=2;cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(BX-30,GY);cx.lineTo(BX-30,GY-N*FH);cx.stroke();cx.setLineDash([]);cx.fillStyle='#5cc8ff';cx.font='600 22px Roboto Mono, monospace';cx.save();cx.translate(BX-46,GY-N*FH/2);cx.rotate(-Math.PI/2);cx.textAlign='center';cx.fillText('hn = '+hn.toFixed(1)+' m',0,0);cx.restore();
   /* huella de la azotea */if(!RM){hist.push(u);if(hist.length>360)hist.shift()}const PX=330,PW=410,MY=210;cx.strokeStyle='#2a2f3a';cx.lineWidth=1;cx.beginPath();cx.moveTo(PX,MY);cx.lineTo(PX+PW,MY);cx.stroke();
   cx.strokeStyle='#ff5a36';cx.lineWidth=3;cx.beginPath();hist.forEach((v,i)=>{const X=PX+i/360*PW,Y=MY-v*100;i?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
-  const pxT=T/(1/60)/360*PW;if(pxT>20&&pxT<PW){cx.strokeStyle='#ffb020';cx.lineWidth=2;const xa=PX+PW-pxT-20,ya=MY+120;cx.beginPath();cx.moveTo(xa,ya);cx.lineTo(xa+pxT,ya);cx.stroke();[xa,xa+pxT].forEach(q=>{cx.beginPath();cx.moveTo(q,ya-10);cx.lineTo(q,ya+10);cx.stroke()});cx.fillStyle='#ffb020';cx.font='700 24px Roboto Mono, monospace';cx.textAlign='right';cx.fillText('T = '+T.toFixed(2)+' s',PX+PW,ya+40);cx.font='500 18px Roboto Mono, monospace';cx.fillText('una ida y vuelta',PX+PW,ya+64);cx.textAlign='left'}
-  cx.fillStyle='#9aa1ae';cx.font='500 21px Roboto Mono, monospace';cx.fillText('movimiento de la azotea',PX,44);cx.fillStyle='#eef0f4';cx.font='700 26px Sora, sans-serif';cx.fillText(N+' pisos',20,40)})()}
+  const pxT=T/(1/60)/360*PW;if(pxT>20&&pxT<PW){cx.strokeStyle='#ffb020';cx.lineWidth=2;const xa=PX+PW-pxT-20,ya=MY+120;cx.beginPath();cx.moveTo(xa,ya);cx.lineTo(xa+pxT,ya);cx.stroke();[xa,xa+pxT].forEach(q=>{cx.beginPath();cx.moveTo(q,ya-10);cx.lineTo(q,ya+10);cx.stroke()});cx.fillStyle='#ffb020';cx.font='700 24px Roboto Mono, monospace';cx.textAlign='right';cx.fillText('T = '+T.toFixed(2)+' s',PX+PW,ya+40);cx.font='500 18px Roboto Mono, monospace';cx.fillText('one full cycle',PX+PW,ya+64);cx.textAlign='left'}
+  cx.fillStyle='#9aa1ae';cx.font='500 21px Roboto Mono, monospace';cx.fillText('roof motion',PX,44);cx.fillStyle='#eef0f4';cx.font='700 26px Sora, sans-serif';cx.fillText(N+' stories',20,40)})()}
 drawGrid();update();readT();
 onView(sp,()=>{curPts=null;update()});
 
@@ -158,41 +158,41 @@ const EQ=(()=>{let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/214748
 
 /* ---------- la idea: seis edificios, un mismo sismo ---------- */
 idea($('idea'),[
- ['Cada edificio tiene su propio ritmo','Si empujas un edificio y lo sueltas, se mece de un lado a otro siempre con el mismo tiempo de ida y vuelta: su <b>periodo T</b>. Depende de su altura y su rigidez. Una casa de dos pisos tiene T cercano a 0.1 o 0.2 s; un edificio de 7 pisos, alrededor de 0.6 s; uno de 20 pisos, más de 1.5 s.'],
- ['El sismo no sacude igual a todos','Un sismo mezcla vibraciones rápidas y lentas. El edificio cuyo periodo coincide con las vibraciones más fuertes entra en resonancia y siente mucho más que el suelo. Por eso en un mismo sismo unos edificios sufren y otros casi no se mueven.'],
- ['El espectro lo resume en una curva','Para cada periodo se calcula la aceleración máxima que sentiría un edificio de ese periodo, con 5 % de amortiguamiento. Juntando esos puntos sale el <b>espectro de respuesta</b>. En la figura lo ves armarse: cada barra es un edificio y cada punto, lo máximo que sintió.'],
- ['La norma lo convierte en una regla de diseño','Cada sismo real da una curva con picos distintos. La E.030 usa una curva suave que cubre muchos sismos posibles, el <b>espectro de diseño</b>: Sa/g = Z·U·C·S/R. Z dice dónde estás, S cómo amplifica tu suelo, C la forma de la curva, U qué tan importante es el edificio y R cuánto puede deformarse sin colapsar.'],
- ['De la curva a la fuerza','Con el periodo de tu edificio lees Sa/g en la curva. Multiplicado por el peso sísmico P da la <b>cortante en la base V</b>, la fuerza horizontal total que el edificio debe resistir. Después la norma la reparte entre los pisos, con más fuerza arriba.']],
- [['Entender de dónde sale cada número','Ver cada factor con su valor y su efecto, sin cruzar tablas a mano.'],['Ver qué decisión pesa más','Cambiar suelo, uso o sistema y compararlo con el espectro anterior.'],['Evitar errores de lectura','La herramienta toma los valores de la norma y revisa el mínimo C/R ≥ 0.11.'],['Llegar a la fuerza de diseño','Pasar del periodo del edificio a la cortante en la base y a la fuerza en cada piso.']],'Un sismo, seis edificios');
-{const F=$('ideaF');F.innerHTML=`<svg id="osc" viewBox="0 0 520 420" role="img" aria-label="Seis edificios de distinto periodo responden al mismo sismo y arman el espectro"></svg><div class="oscc"><button class="btn sm pri" id="oPlay">Reproducir el sismo</button><span class="seg2"><button class="btn sm" data-g=".75" aria-pressed="true">Lejos</button><button class="btn sm" data-g="1.5" aria-pressed="false">Cerca</button></span><span id="oT" class="ot">t = 0.0 s</span></div><p class="note" id="oN">Toca reproducir: el suelo se mueve igual para los seis, pero cada uno responde distinto.</p>`;
+ ['Every building has its own rhythm','If you push a building and let go, it rocks back and forth, always taking the same time for each round trip: its <b>period T</b>. It depends on its height and stiffness. A two-story house has T around 0.1 or 0.2 s; a 7-story building, about 0.6 s; a 20-story one, more than 1.5 s.'],
+ ['An earthquake doesn\'t shake every building the same','An earthquake mixes fast and slow vibrations. The building whose period matches the strongest vibrations goes into resonance and feels much more than the ground does. That\'s why, in the same earthquake, some buildings suffer and others barely move.'],
+ ['The spectrum sums it up in one curve','For each period, you calculate the peak acceleration a building with that period would feel, with 5 % damping. Put those points together and you get the <b>response spectrum</b>. You can watch it build up in the figure: each bar is a building and each dot is the most it felt.'],
+ ['The code turns it into a design rule','Every real earthquake gives a curve with different peaks. E.030 uses a smooth curve that covers many possible earthquakes, the <b>design spectrum</b>: Sa/g = Z·U·C·S/R. Z says where you are, S how your soil amplifies the motion, C the shape of the curve, U how important the building is and R how much it can deform without collapsing.'],
+ ['From the curve to the force','With your building\'s period you read Sa/g on the curve. Multiplied by the seismic weight P, it gives the <b>base shear V</b>, the total horizontal force the building has to resist. The code then distributes it among the stories, with more force near the top.']],
+ [['Understand where each number comes from','See each factor with its value and its effect, without cross-checking tables by hand.'],['See which choice matters most','Change the soil, occupancy or system and compare with the previous spectrum.'],['Avoid misreading the tables','The tool takes the values from the code and checks the minimum C/R ≥ 0.11.'],['Get to the design force','Go from the building\'s period to the base shear and the force at each story.']],'One earthquake, six buildings');
+{const F=$('ideaF');F.innerHTML=`<svg id="osc" viewBox="0 0 520 420" role="img" aria-label="Six buildings with different periods respond to the same earthquake and build the spectrum"></svg><div class="oscc"><button class="btn sm pri" id="oPlay">Play the earthquake</button><span class="seg2"><button class="btn sm" data-g=".75" aria-pressed="true">Far</button><button class="btn sm" data-g="1.5" aria-pressed="false">Near</button></span><span id="oT" class="ot">t = 0.0 s</span></div><p class="note" id="oN">Press play: the ground moves the same for all six, but each one responds differently.</p>`;
  const sv=$('osc'),E=EQ,PT=[.15,.3,.6,1,1.6,2.5],KS=PT.map(T=>E.kOf(T)),COL=['#7ee0a1','#5cc8ff','#ffb020','#ff8a65','#ff5a36','#c9a7ff'],GY=170;
  svgEl('rect',{x:10,y:GY,width:500,height:8,rx:3,fill:'#2a2e38'},sv);const gnd=svgEl('g',{},sv);
  const B=PT.map((T,i)=>{const x=55+i*82,h=Math.min(150,26+T*52);const g=svgEl('g',{},gnd);const body=svgEl('path',{fill:'#1b1e25',stroke:COL[i],'stroke-width':2},g);
    svgText(sv,x,GY+24,`T = ${T} s`,{'text-anchor':'middle','font-size':11.5,fill:COL[i],'font-family':'Roboto Mono'});return{x,h,body,i}});
  const CX0=48,CX1=500,CY0=372,CY1=220;svgEl('line',{x1:CX0,x2:CX1,y1:CY0,y2:CY0,stroke:'#2a2e38'},sv);svgEl('line',{x1:CX0,x2:CX0,y1:CY1,y2:CY0,stroke:'#2a2e38'},sv);
- svgText(sv,CX0,CY1-6,'Sa (g) máxima',{'font-size':11.5,fill:'#eef0f4','font-weight':700});svgText(sv,CX1,CY0+36,'Periodo T (s)',{'text-anchor':'end','font-size':11,fill:'#9aa1ae'});
+ svgText(sv,CX0,CY1-6,'peak Sa (g)',{'font-size':11.5,fill:'#eef0f4','font-weight':700});svgText(sv,CX1,CY0+36,'Period T (s)',{'text-anchor':'end','font-size':11,fill:'#9aa1ae'});
  [0,1,2,3].forEach(T=>svgText(sv,CX0+T/3*(CX1-CX0),CY0+16,T,{'text-anchor':'middle','font-size':10.5,fill:'#9aa1ae','font-family':'Roboto Mono'}));
  const cv=svgEl('path',{fill:'none',stroke:'#ff5a36','stroke-width':2.4},sv);const des=svgEl('path',{fill:'none',stroke:'#9aa1ae','stroke-width':1.4,'stroke-dasharray':'5 5'},sv);
  const dots=PT.map((T,i)=>svgEl('circle',{r:5,fill:COL[i],stroke:'#0d0e11','stroke-width':2},sv));const lg=svgText(sv,CX1,CY1+4,'',{'text-anchor':'end','font-size':11,fill:'#9aa1ae'});
  let G=.75,i0=0,t0=null,playing=false,vis=false;const YMX=()=>1.9*G;
  const sx=T=>CX0+T/3*(CX1-CX0),sy=v=>CY0-Math.min(1,v/YMX())*(CY0-CY1);
- des.setAttribute('d',E.TS.map((T,k)=>`${k?'L':'M'}${sx(T).toFixed(1)},${sy(E.des(T)).toFixed(1)}`).join(''));lg.textContent='línea punteada: diseño E.030 sin reducir';
+ des.setAttribute('d',E.TS.map((T,k)=>`${k?'L':'M'}${sx(T).toFixed(1)},${sy(E.des(T)).toFixed(1)}`).join(''));lg.textContent='dashed line: E.030 design, unreduced';
  const draw=i=>{const ii=Math.max(0,Math.min(E.NT-1,i));const ug=E.ug[ii]*G*260;gnd.setAttribute('transform',`translate(${ug.toFixed(1)} 0)`);
    B.forEach(b=>{const u=E.hist[KS[b.i]][ii]*G*900*Math.min(1,.5+b.h/150),dx=Math.max(-30,Math.min(30,u)),w=16;b.body.setAttribute('d',`M${b.x-w},${GY} L${b.x-w+dx},${GY-b.h} L${b.x+w+dx},${GY-b.h} L${b.x+w},${GY} Z`)});
    cv.setAttribute('d',i<=0?'':E.TS.map((T,k)=>`${k?'L':'M'}${sx(T).toFixed(1)},${sy(E.run[k][ii]*G).toFixed(1)}`).join(''));
    dots.forEach((d,j)=>{d.setAttribute('cx',sx(PT[j]));d.setAttribute('cy',sy(i<=0?0:E.run[KS[j]][ii]*G))});$('oT').textContent=`t = ${(ii*E.dt).toFixed(1)} s`;
-   if(i>=E.NT-1){let bj=0;KS.forEach((k,j)=>{if(E.run[k][ii]>E.run[KS[bj]][ii])bj=j});$('oN').textContent=`Terminó. El que más sintió fue el de T = ${PT[bj]} s, con ${(E.run[KS[bj]][ii]*G).toFixed(2)} g, mientras el suelo llegó a ${(E.PGA*G).toFixed(2)} g. Esa curva es el espectro de este sismo.`}};
- const loop=now=>{if(!playing)return;if(t0===null)t0=now;const i=Math.floor((now-t0)/1000/E.dt);draw(i);if(i>=E.NT-1){playing=false;$('oPlay').textContent='Repetir el sismo';return}requestAnimationFrame(loop)};
- const play=()=>{t0=null;playing=true;$('oPlay').textContent='Reproduciendo…';$('oN').textContent='El suelo se mueve igual para los seis, pero cada uno responde distinto según su periodo.';requestAnimationFrame(loop)};
+   if(i>=E.NT-1){let bj=0;KS.forEach((k,j)=>{if(E.run[k][ii]>E.run[KS[bj]][ii])bj=j});$('oN').textContent=`Done. The one that felt the most was T = ${PT[bj]} s, with ${(E.run[KS[bj]][ii]*G).toFixed(2)} g, while the ground reached ${(E.PGA*G).toFixed(2)} g. That curve is this earthquake's spectrum.`}};
+ const loop=now=>{if(!playing)return;if(t0===null)t0=now;const i=Math.floor((now-t0)/1000/E.dt);draw(i);if(i>=E.NT-1){playing=false;$('oPlay').textContent='Replay the earthquake';return}requestAnimationFrame(loop)};
+ const play=()=>{t0=null;playing=true;$('oPlay').textContent='Playing…';$('oN').textContent='The ground moves the same for all six, but each one responds differently depending on its period.';requestAnimationFrame(loop)};
  $('oPlay').addEventListener('click',play);F.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{G=+b.dataset.g;F.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));play()}));
  draw(0);onView(sv,()=>{if(!playing)play()})}
 
 /* ---------- panel en vivo sobre la escena ---------- */
-function eqHud(stage){const d=document.createElement('div');d.className='eqhud';d.innerHTML=`<div class="eqh"><b>Sismo de ejemplo</b><span id="eqt">en calma</span></div>
-<p class="eql">Aceleración del suelo</p><canvas id="eqA"></canvas>
-<p class="eql">Espectro de respuesta <small>se arma mientras dura el sismo</small></p><canvas id="eqS"></canvas>
-<div class="eqk"><span><i class="k1"></i>este sismo</span><span><i class="k2"></i>E.030 zona 4, suelo S2, sin reducir</span><span><i class="k3"></i>el edificio</span><span><i class="k4"></i>rojo: se deforma más</span></div>
-<div class="eqe"><span>Epicentro</span><button data-e="far" aria-pressed="true">Lejos</button><button data-e="near" aria-pressed="false">Cerca</button></div><p class="eqw" id="eqw"></p><p class="eqd" id="eqd"></p><button class="btn ghost eqb" id="eqR">Repetir el sismo</button>`;stage.appendChild(d);d.addEventListener('pointerdown',e=>e.stopPropagation());{const mq=matchMedia('(max-width:980px)'),place=()=>{if(mq.matches){if(d.parentNode!==stage.parentNode)stage.after(d)}else if(d.parentNode!==stage)stage.appendChild(d)};place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place)}
+function eqHud(stage){const d=document.createElement('div');d.className='eqhud';d.innerHTML=`<div class="eqh"><b>Sample earthquake</b><span id="eqt">calm</span></div>
+<p class="eql">Ground acceleration</p><canvas id="eqA"></canvas>
+<p class="eql">Response spectrum <small>builds up while the shaking lasts</small></p><canvas id="eqS"></canvas>
+<div class="eqk"><span><i class="k1"></i>this earthquake</span><span><i class="k2"></i>E.030 zone 4, soil S2, unreduced</span><span><i class="k3"></i>the building</span><span><i class="k4"></i>red: deforms the most</span></div>
+<div class="eqe"><span>Epicenter</span><button data-e="far" aria-pressed="true">Far</button><button data-e="near" aria-pressed="false">Near</button></div><p class="eqw" id="eqw"></p><p class="eqd" id="eqd"></p><button class="btn ghost eqb" id="eqR">Replay the earthquake</button>`;stage.appendChild(d);d.addEventListener('pointerdown',e=>e.stopPropagation());{const mq=matchMedia('(max-width:980px)'),place=()=>{if(mq.matches){if(d.parentNode!==stage.parentNode)stage.after(d)}else if(d.parentNode!==stage)stage.appendChild(d)};place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place)}
   const cv=[$('eqA'),$('eqS')].map(c=>{const x=c.getContext('2d');return{c,x}});
   const fit=()=>cv.forEach(o=>{const r=o.c.getBoundingClientRect(),p=Math.min(2,devicePixelRatio);const W=Math.max(10,Math.round(r.width*p)),Hh=Math.max(10,Math.round(r.height*p));if(o.c.width!==W)o.c.width=W;if(o.c.height!==Hh)o.c.height=Hh;o.p=p});new ResizeObserver(fit).observe(d);fit();
   return{d,cv}}
@@ -201,7 +201,7 @@ function drawHud(H,i,T1,sc=1){const E=EQ,[A,S]=H.cv;
    x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();for(let k=0;k<E.NT;k+=2){const X=k/E.NT*w,Y=m-E.ag[k]*sc/.8*m*.9;k?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
    x.strokeStyle='#ff8a65';x.lineWidth=1.6*p;x.beginPath();for(let k=0;k<=i;k+=2){const X=k/E.NT*w,Y=m-E.ag[k]*sc/.8*m*.9;k?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
    if(i>0&&i<E.NT){const X=i/E.NT*w;x.fillStyle='#fff';x.fillRect(X-p,0,2*p,h)}
-   x.fillStyle='rgba(255,255,255,.6)';x.font=`${11*p}px Roboto Mono, monospace`;x.fillText('0 s',3*p,h-4*p);x.textAlign='right';x.fillText('20 s',w-3*p,h-4*p);x.fillText(`máx ${(E.PGA*sc).toFixed(2)} g`,w-3*p,12*p);x.textAlign='left'}
+   x.fillStyle='rgba(255,255,255,.6)';x.font=`${11*p}px Roboto Mono, monospace`;x.fillText('0 s',3*p,h-4*p);x.textAlign='right';x.fillText('20 s',w-3*p,h-4*p);x.fillText(`peak ${(E.PGA*sc).toFixed(2)} g`,w-3*p,12*p);x.textAlign='left'}
   {const {c,x,p}=S,w=c.width,h=c.height,L=30*p,B=h-18*p,R=w-6*p,TOP=8*p,YM=1.6;const sx=T=>L+T/3*(R-L),sy=v=>B-v/YM*(B-TOP);x.clearRect(0,0,w,h);
    x.strokeStyle='rgba(255,255,255,.1)';x.lineWidth=p;x.fillStyle='rgba(255,255,255,.55)';x.font=`${10.5*p}px Roboto Mono, monospace`;
    [0,1,2,3].forEach(T=>{x.beginPath();x.moveTo(sx(T),TOP);x.lineTo(sx(T),B);x.stroke();x.fillText(T+(T===3?' s':''),sx(T)-(T===3?18*p:3*p),h-4*p)});[0,.5,1,1.5].forEach(v=>{x.beginPath();x.moveTo(L,sy(v));x.lineTo(R,sy(v));x.stroke();x.fillText(v.toFixed(1),2*p,sy(v)+4*p)});
@@ -298,7 +298,7 @@ start3D(()=>{const st=$('heroStage');const HUD=eqHud(st);const T1=.6;
   u.EPI={far:V(-17,0,-21),near:V(3.4,0,2.4)};u.epi='far';
   u.em=new THREE.Group();o.add(u.em);const dot=new THREE.Mesh(new THREE.CircleGeometry(.35,40),new THREE.MeshBasicMaterial({color:C(0xff3b1f),fog:false,toneMapped:false}));dot.rotation.x=-Math.PI/2;dot.position.y=.05;u.em.add(dot);
   u.eg=glowSprite('#ff5a36',2.2);u.eg.material.fog=false;u.eg.position.y=.3;u.em.add(u.eg);const pin=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,10),new THREE.MeshBasicMaterial({color:C(0xff3b1f),fog:false}));pin.position.y=.8;u.em.add(pin);
-  u.elab=pill('Epicentro','#ff5a36',.5);u.elab.material.fog=false;u.elab.position.y=1.9;u.em.add(u.elab);
+  u.elab=pill('Epicenter','#ff5a36',.5);u.elab.material.fog=false;u.elab.position.y=1.9;u.em.add(u.elab);
   const ring=(c,op)=>{const r=new THREE.Mesh(new THREE.RingGeometry(1,1.025,200),GLOW(c,0));r.material.fog=false;r.rotation.x=-Math.PI/2;r.position.y=.04;o.add(r);r.userData.op=op;return r};
   u.rP=ring(0x5cc8ff,.55);u.rS=[ring(0xff7a50,.7),ring(0xff7a50,.45),ring(0xff7a50,.3)];
   u.nb.forEach(n=>{const [x1,z1,hw1,hd1]=n.fp;let gp=9;FP.forEach(q=>{if(q===n.fp)return;const [x2,z2,hw2,hd2]=q;if(Math.abs(z1-z2)<hd1+hd2-.01){const g=Math.abs(x1-x2)-hw1-hw2;if(g>-.001)gp=Math.min(gp,g)}});n.gap=Math.max(.02,gp);n.cap=Math.max(.012,.42*n.gap);n.x0=n.m.position.x;n.z0=n.m.position.z;const cv=n.mats[0].map.image,cp=document.createElement('canvas');cp.width=cv.width;cp.height=cv.height;cp.getContext('2d').drawImage(cv,0,0);n.cv=cv;n.cp=cp;n.f=Math.round(n.h/.3);n.lv=0;n.pk=0;n.dy=0;n.cs=-1});u.bx0=u.bld.position.x;
@@ -329,7 +329,7 @@ start3D(()=>{const st=$('heroStage');const HUD=eqHud(st);const T1=.6;
   u.RMX=EQ.hist.map(h=>{const r=new Float32Array(h.length);let m=0;for(let i=0;i<h.length;i++){m=Math.max(m,Math.abs(h[i]));r[i]=m}return r});u.mlv=0;u.mpk=0;u.ncol=0;u.ptc=0;u.R=[.2,.29,.36,.45];
   u.resetDmg=()=>{u.nb.forEach(n=>{if(n.lv){const x=n.cv.getContext('2d');x.clearRect(0,0,n.cv.width,n.cv.height);x.drawImage(n.cp,0,0);n.mats[0].map.needsUpdate=true}n.lv=0;n.pk=0;n.dy=0;n.cs=-1;n.col=false;n.m.rotation.set(0,0,0)});
     u.deb.forEach(d=>{d.on=false;d.m.visible=false});u.dust.forEach(d=>{d.on=false;d.sp.visible=false});u.panes.forEach(q=>{q.p.material=q.m0;q.p.visible=true});u.hinge.forEach(h=>h.visible=false);u.mdec.forEach(o2=>o2.m.visible=false);u.mlv=0;u.mpk=0;u.ncol=0};
-  u.lab=callout(u.sl[N],'Edificio de 7 pisos · T = 0.6 s',V(0,.14,0),V(0,.5,0),'#ffb020',.22);{const ar=new THREE.Mesh(new THREE.ConeGeometry(.07,.16,16),new THREE.MeshBasicMaterial({color:C(0xffb020),depthTest:false,toneMapped:false}));ar.rotation.x=Math.PI;ar.position.y=.3;ar.renderOrder=11;u.sl[N].add(ar);u.arw=ar}
+  u.lab=callout(u.sl[N],'7-story building · T = 0.6 s',V(0,.14,0),V(0,.5,0),'#ffb020',.22);{const ar=new THREE.Mesh(new THREE.ConeGeometry(.07,.16,16),new THREE.MeshBasicMaterial({color:C(0xffb020),depthTest:false,toneMapped:false}));ar.rotation.x=Math.PI;ar.position.y=.3;ar.renderOrder=11;u.sl[N].add(ar);u.arw=ar}
  },(u,t,sp)=>{
   const ZC=-1,E=EQ,VP=7,VS=4,EP=u.EPI[u.epi],far=u.epi==='far',G0=far?.75:1.5;
   const dOf=(x,z)=>Math.hypot(x-EP.x,z-EP.z),dM=dOf(0,ZC),dMax=dOf(17,-22)+4;u.em.position.copy(EP);u.em.scale.setScalar(far?1:.5);u.eg.material.opacity=.6+.4*Math.sin(t*6);
@@ -367,11 +367,11 @@ start3D(()=>{const st=$('heroStage');const HUD=eqHud(st);const T1=.6;
   /* escombros que caen y polvo que se levanta */
   u.deb.forEach(d=>{if(!d.on||d.rest)return;d.v.y-=1.6*dt;d.m.position.addScaledVector(d.v,dt);d.m.rotation.x+=d.w.x*dt;d.m.rotation.y+=d.w.y*dt;if(d.m.position.y<.08){d.m.position.y=.08;d.v.multiplyScalar(.3);d.v.y=Math.abs(d.v.y)*.3;if(d.v.length()<.05){d.rest=true;d.m.rotation.x=0;d.m.rotation.z=0}}});
   u.dust.forEach(d=>{if(!d.on)return;d.t+=dt;const p=d.t/d.life;if(p>=1){d.on=false;d.sp.visible=false;return}d.sp.position.addScaledVector(d.v,dt);const s2=d.s0+(d.s1-d.s0)*Math.sqrt(p);d.sp.scale.set(s2,s2*.8,1);d.sp.material.opacity=.95*(1-p*p)*Math.min(1,p*6)});
-  {const c=[0,0,0,0];u.nb.forEach(n=>{if(n.lv)c[Math.min(n.lv,4)-1]++});const ed=$('eqd');if(ed)ed.textContent=tq<dM/VS?'':`Daño: ${c[0]} fisuras · ${c[1]} grietas · ${c[2]} graves`+(c[3]?` · ${c[3]} colapsos`:'')+(u.mlv?` · el de 7 pisos: ${['','fisuras','grietas','daño grave, en pie'][u.mlv]}`:'')}
+  {const c=[0,0,0,0];u.nb.forEach(n=>{if(n.lv)c[Math.min(n.lv,4)-1]++});const ed=$('eqd');if(ed)ed.textContent=tq<dM/VS?'':`Damage: ${c[0]} hairline cracks · ${c[1]} cracks · ${c[2]} severe`+(c[3]?` · ${c[3]} collapsed`:'')+(u.mlv?` · the 7-story one: ${['','hairline cracks','cracks','severe damage, still standing'][u.mlv]}`:'')}
   const rp=VP*tq;u.rP.scale.setScalar(Math.max(.01,rp));u.rP.position.set(EP.x,.04,EP.z);u.rP.material.opacity=tq>0&&rp<dMax+8?u.rP.userData.op:0;
   u.rS.forEach((r,k)=>{const rs=VS*(tq-k*.7);r.scale.setScalar(Math.max(.01,rs));r.position.set(EP.x,.04,EP.z);r.material.opacity=rs>0&&rs<dMax+8?r.userData.op:0});
-  const tP=dM/VP,tS=dM/VS,lb=$('eqt'),w=$('eqw');if(lb)lb.textContent=tq<0?'empieza en un momento':tq<tP?'se rompe la falla':tq<tS?'llegó la onda P':on?`onda S · t = ${(im*E.dt).toFixed(1)} s`:'terminó · el espectro quedó completo';
-  if(w)w.textContent=far?'Lejos: la onda llega tarde y más débil. Las ondas cortas se apagan en el camino y quedan las largas, que mueven más a los edificios altos. El daño es menor: sobre todo fisuras.':'Cerca: la onda llega casi de inmediato y más fuerte. Sacude más a los edificios bajos: hay grietas, escombros y algunos colapsan.';
+  const tP=dM/VP,tS=dM/VS,lb=$('eqt'),w=$('eqw');if(lb)lb.textContent=tq<0?'starts in a moment':tq<tP?'the fault ruptures':tq<tS?'the P wave arrived':on?`S wave · t = ${(im*E.dt).toFixed(1)} s`:'done · the spectrum is complete';
+  if(w)w.textContent=far?'Far: the wave arrives late and weaker. The short waves die out along the way and the long ones are left, which shake tall buildings more. The damage is lighter: mostly hairline cracks.':'Near: the wave arrives almost right away and stronger. It shakes low buildings more: there are cracks, debris and some collapses.';
   drawHud(HUD,on?im:(im<0?-1:E.NT-1),T1,G0);
  },{world:{sky:['#7d9fc4','#d5dee6','#d5dee6'],fog:['#d5dee6',14,46]},cam:[6.5,4.6,9.6],look:[-1.2,.9,-3.2],narrow:{cam:[5,4.6,8],look:[-.2,.2,-1.6],fitW:6},spin:0,ry:-.25,scale:1,par:.5,shadowBox:11,shadowFar:40,sunPos:[6,10,6],sun:2.6,fov:36,exposure:1.0});
  $('eqR').addEventListener('click',e=>{e.stopPropagation();H.reset&&H.reset()});

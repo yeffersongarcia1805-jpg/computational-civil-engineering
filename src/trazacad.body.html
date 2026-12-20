@@ -1,31 +1,31 @@
-<nav class="top"><div class="wrap"><a class="back" href="https://claude.ai/artifact/X4q5CPhSJjsHFxVpbskVWg" target="_blank" rel="noopener">← Proyectos</a><span class="tn">TrazaCAD</span>
-<div class="tl" id="tl"><button data-go="res">Resumen</button><button data-go="ide">La idea</button><button data-go="que">Qué hace</button><button data-go="cad">Mesa de dibujo</button><button data-go="flu">Cómo funciona</button></div></div><i class="prog" id="prog"></i></nav>
+<nav class="top"><div class="wrap"><a class="back" href="../">← Projects</a><span class="tn">TrazaCAD</span>
+<div class="tl" id="tl"><button data-go="res">Summary</button><button data-go="ide">The idea</button><button data-go="que">What it does</button><button data-go="cad">Drawing board</button><button data-go="flu">How it works</button></div></div><i class="prog" id="prog"></i></nav>
 <header class="hero full"><div class="wrap hg">
 <div>
-<p class="kicker">Herramienta 04 · Dibujo técnico</p>
+<p class="kicker">Tool 04 · Technical drawing</p>
 <h1>Traza<em>CAD</em></h1>
-<p class="lead">Escribes unas pocas medidas y TrazaCAD arma el plano: genera el script de comandos para el programa de dibujo y lo traza paso a paso.</p>
-<div class="chips"><span>Scripts .scr</span><span>Paramétrico</span><span>Capas y cotas</span></div>
-<div class="cta"><button class="btn pri" data-go="cad">Ver la demo</button><button class="btn ghost" data-go="flu">Cómo funciona</button></div>
+<p class="lead">You type in a few dimensions and TrazaCAD builds the drawing: it writes the command script for your CAD program and draws it step by step.</p>
+<div class="chips"><span>Scripts .scr</span><span>Parametric</span><span>Layers and dimensions</span></div>
+<div class="cta"><button class="btn pri" data-go="cad">See the demo</button><button class="btn ghost" data-go="flu">How it works</button></div>
 </div>
-<div class="stage" id="heroStage" role="img" aria-label="Escena 3D: sobre una cuadrícula de plano se trazan ejes y se levantan columnas y vigas"><p class="no3d" id="no3d">La vista 3D no cargó, pero el resto de la página funciona.</p><span class="hint">Arrastra para girar</span></div>
+<div class="stage" id="heroStage" role="img" aria-label="3D scene: grid lines are drawn on a plan grid and columns and beams rise up"><p class="no3d" id="no3d">The 3D view did not load, but the rest of the page works.</p><span class="hint">Drag to rotate</span></div>
 </div></header>
 <main>
 <div class="wrap"><div class="stats" id="stats"></div></div>
-<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">En resumen</span><h2>Por qué existe TrazaCAD</h2></div><p>Lo más importante en tres pasos: qué problema tenía, qué hace la herramienta y qué gano con ella.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
-<section class="s" id="ide"><div class="wrap"><div class="sh rv"><div><span class="eyb">La idea, con calma</span><h2>Un plano también es una lista de órdenes</h2></div><p>Los programas de dibujo pueden leer comandos escritos en un archivo, igual que si los tecleara yo. La idea de TrazaCAD es escribir esos comandos a partir de unas pocas medidas.</p></div><div class="rv" id="idea"></div></div></section>
-<section class="s" id="que"><div class="wrap"><div class="sh rv"><div><span class="eyb">01 · Qué hace</span><h2>Del dato al plano</h2></div><p>En vez de dibujar línea por línea, describo el plano con medidas y el script hace el resto.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">In short</span><h2>Why TrazaCAD exists</h2></div><p>The main points in three steps: the problem I had, what the tool does, and what I get out of it.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
+<section class="s" id="ide"><div class="wrap"><div class="sh rv"><div><span class="eyb">The idea, step by step</span><h2>A drawing is also a list of commands</h2></div><p>CAD programs can read commands written in a file, just as if I typed them. The idea behind TrazaCAD is to write those commands from a few dimensions.</p></div><div class="rv" id="idea"></div></div></section>
+<section class="s" id="que"><div class="wrap"><div class="sh rv"><div><span class="eyb">01 · What it does</span><h2>From numbers to drawing</h2></div><p>Instead of drawing line by line, I describe the plan with dimensions and the script does the rest.</p></div><div class="cards" id="cards"></div></div></section>
 <section class="s" id="cad"><div class="wrap">
-<div class="sh rv"><div><span class="eyb">02 · Mesa de dibujo</span><h2>Cambia una medida y mira cómo se traza</h2></div><p>Cada línea del script dibuja algo en el plano. La línea iluminada es la que se está ejecutando.</p></div>
+<div class="sh rv"><div><span class="eyb">02 · Drawing board</span><h2>Change a dimension and watch it draw</h2></div><p>Each line of the script draws something on the plan. The highlighted line is the one running right now.</p></div>
 <div class="cad rv">
 <div class="panel ctl" id="ctl"></div>
-<div class="dw"><svg id="dwg" viewBox="0 0 520 470" role="img" aria-label="Plano generado con ejes, columnas, vigas y cotas"></svg><span class="tb">PLANTA · ESC. 1/100 · EJEMPLO</span></div>
-<div class="scr" id="scr" aria-label="Script generado"></div>
+<div class="dw"><svg id="dwg" viewBox="0 0 520 470" role="img" aria-label="Generated plan with grid lines, columns, beams and dimensions"></svg><span class="tb">PLAN · SCALE 1/100 · SAMPLE</span></div>
+<div class="scr" id="scr" aria-label="Generated script"></div>
 </div>
 <div class="cnt rv" id="cnt"></div>
-<div class="btns rv" style="margin-top:12px"><button class="btn pri" id="replay">Volver a trazar</button><button class="btn" id="copy">Copiar el script</button><span id="cmsg" style="align-self:center;color:var(--mut);font-size:14px"></span></div>
+<div class="btns rv" style="margin-top:12px"><button class="btn pri" id="replay">Draw again</button><button class="btn" id="copy">Copy the script</button><span id="cmsg" style="align-self:center;color:var(--mut);font-size:14px"></span></div>
 </div></section>
-<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">03 · Cómo funciona</span><h2>De las medidas al archivo .scr</h2></div><p>Avanza solo. También puedes tocar un paso o usar las flechas.</p></div>
+<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">03 · How it works</span><h2>From dimensions to the .scr file</h2></div><p>It plays on its own. You can also tap a step or use the arrows.</p></div>
 <div class="flowbox rv"><div class="flow" id="flow"></div><div class="panel fdet" id="fdet"></div></div></div></section>
 </main>
-<footer><div class="wrap"><span>TrazaCAD · planos desde código</span><span>El plano de la demo es un ejemplo; las medidas las eliges tú.</span></div></footer>
+<footer><div class="wrap"><span>TrazaCAD · drawings from code</span><span>The demo plan is just an example; you pick the dimensions.</span></div></footer>

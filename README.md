@@ -5,7 +5,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f)](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/)
 ![three.js r128](https://img.shields.io/badge/three.js-r128-049ef4)
 ![No frameworks](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20frameworks-f7df1e)
-![Language](https://img.shields.io/badge/UI-Spanish-lightgrey)
+![Language](https://img.shields.io/badge/UI-English-lightgrey)
 
 Interactive tools that show how civil engineering calculations work: seismic design, gravity water lines and CAD automation.
 
@@ -30,11 +30,10 @@ I'm a civil engineering student in Arequipa, Peru. These tools started as a way 
 | Tool | Field | Based on | Demo |
 |---|---|---|---|
 | **EspectroLab** | Seismic design | Peruvian code E.030 (2018), single-degree-of-freedom dynamics | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/espectrolab/) |
-| **HidroPerfil** | Hydraulics | Hazen-Williams, energy grade line, rural design flow | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/) |
+| **HidroPerfil** | Hydraulics | Hazen-Williams, hydraulic grade line, rural design flow | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/) |
 | **TrazaCAD** | Technical drawing | Parametric drawing with AutoCAD `.scr` scripts | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trazacad/) |
 | **YeffAI** | Applied computing | Splitting work between AI agents with a central review | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/yeffai/) |
 
-The pages are in Spanish for now.
 
 ## EspectroLab: seismic design spectrum
 
@@ -58,12 +57,12 @@ The pages are in Spanish for now.
 
 ![A valley with a spring intake, a pipeline, a reservoir and a village network](capturas/hidroperfil-escena.jpg)
 
-**The problem.** In a gravity water line, the energy grade line has to stay above the pipe along the whole route, with pressures and velocities inside the recommended ranges.
+**The problem.** In a gravity water line, the hydraulic grade line has to stay above the pipe along the whole route, with pressures and velocities inside the recommended ranges.
 
 **What it does**
 - Follows the water from a hillside spring intake through the pipeline to the reservoir and the village network, all in 3D.
 - Computes friction losses with Hazen-Williams, hf = 10.67·L·Q^1.852 / (C^1.852·D^4.87), with C = 150 for PVC.
-- Shows the pressure at each point, the energy grade line and whether the water gets there.
+- Shows the pressure at each point, the hydraulic grade line and whether the water gets there.
 - Lets you drag the terrain profile and compare commercial pipe sizes.
 - Estimates the design flow from the population, Qmd = 1.3·Qp, using reference rural water allowances (80, 90 or 100 L per person per day).
 

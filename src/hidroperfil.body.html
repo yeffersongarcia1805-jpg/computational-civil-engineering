@@ -1,43 +1,43 @@
-<nav class="top"><div class="wrap"><a class="back" href="https://claude.ai/artifact/X4q5CPhSJjsHFxVpbskVWg" target="_blank" rel="noopener">← Proyectos</a><span class="tn">HidroPerfil</span>
-<div class="tl" id="tl"><button data-go="res">Resumen</button><button data-go="ide">La idea</button><button data-go="que">Qué hace</button><button data-go="sim">Simulador</button><button data-go="cmp">Comparar</button><button data-go="flu">Cómo funciona</button></div></div><i class="prog" id="prog"></i></nav>
+<nav class="top"><div class="wrap"><a class="back" href="../">← Projects</a><span class="tn">HidroPerfil</span>
+<div class="tl" id="tl"><button data-go="res">Summary</button><button data-go="ide">The idea</button><button data-go="que">What it does</button><button data-go="sim">Simulator</button><button data-go="cmp">Compare</button><button data-go="flu">How it works</button></div></div><i class="prog" id="prog"></i></nav>
 <header class="hero full"><div class="wrap hg">
 <div>
-<p class="kicker">Herramienta 03 · Hidráulica</p>
+<p class="kicker">Tool 03 · Hydraulics</p>
 <h1>Hidro<em>Perfil</em></h1>
-<p class="lead">Simula una línea de agua que baja por gravedad. Eliges el caudal y el diámetro, y ves la presión y la velocidad en cada punto del recorrido.</p>
-<div class="chips"><span>Hazen-Williams</span><span>Perfil del terreno</span><span>Didáctico</span></div>
-<div class="cta"><button class="btn pri" data-go="sim">Ver la demo</button><button class="btn ghost" data-go="flu">Cómo funciona</button></div>
+<p class="lead">Simulates a water line that flows downhill by gravity. You pick the flow and the diameter, and see the pressure and velocity at every point along the way.</p>
+<div class="chips"><span>Hazen-Williams</span><span>Ground profile</span><span>Hands-on</span></div>
+<div class="cta"><button class="btn pri" data-go="sim">See the demo</button><button class="btn ghost" data-go="flu">How it works</button></div>
 </div>
-<div class="stage" id="heroStage" role="img" aria-label="Escena 3D: un tubo baja por una ladera desde una captación hasta un reservorio, con agua que corre por dentro"><p class="no3d" id="no3d">La vista 3D no cargó, pero el resto de la página funciona.</p><span class="hint">Arrastra para girar</span></div>
+<div class="stage" id="heroStage" role="img" aria-label="3D scene: a pipe runs down a hillside from an intake to a reservoir, with water flowing inside"><p class="no3d" id="no3d">The 3D view did not load, but the rest of the page works.</p><span class="hint">Drag to rotate</span></div>
 </div></header>
 <main>
 <div class="wrap"><div class="stats" id="stats"></div></div>
-<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">En resumen</span><h2>Por qué existe HidroPerfil</h2></div><p>Lo más importante en tres pasos: qué problema tenía, qué hace la herramienta y qué gano con ella.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
-<section class="s" id="ide"><div class="wrap"><div class="sh rv"><div><span class="eyb">La idea, con calma</span><h2>Cómo baja el agua sin bomba</h2></div><p>En una línea por gravedad no hay motor: el agua se mueve solo por la diferencia de altura. Entender cómo se reparte esa energía es la clave para elegir el tubo.</p></div><div class="rv" id="idea"></div></div></section>
-<section class="s" id="que"><div class="wrap"><div class="sh rv"><div><span class="eyb">01 · Qué hace</span><h2>Ver el agua antes de construir</h2></div><p>Junta el perfil del terreno y el cálculo hidráulico en un mismo gráfico.</p></div><div class="cards" id="cards"></div></div></section>
+<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">In short</span><h2>Why HidroPerfil exists</h2></div><p>The main points in three steps: the problem I had, what the tool does, and what I get out of it.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
+<section class="s" id="ide"><div class="wrap"><div class="sh rv"><div><span class="eyb">The idea, step by step</span><h2>How water flows without a pump</h2></div><p>A gravity line has no motor: the water moves only because of the difference in height. Understanding how that energy gets used up is the key to picking the pipe.</p></div><div class="rv" id="idea"></div></div></section>
+<section class="s" id="que"><div class="wrap"><div class="sh rv"><div><span class="eyb">01 · What it does</span><h2>See the water before you build</h2></div><p>It puts the ground profile and the hydraulic calculation in the same chart.</p></div><div class="cards" id="cards"></div></div></section>
 <section class="s" id="sim"><div class="wrap">
-<div class="sh rv"><div><span class="eyb">02 · Simulador</span><h2>Mueve el caudal, cambia el tubo</h2></div><p>La zona azul es la presión: la distancia entre la línea de energía y el tubo. Si la línea baja del tubo, el agua no llega. Pasa el dedo por el perfil para leer cada punto y arrastra los puntos blancos para cambiar el terreno. Abajo calculas el caudal desde la población y ves el cálculo completo.</p></div>
+<div class="sh rv"><div><span class="eyb">02 · Simulator</span><h2>Move the flow, change the pipe</h2></div><p>The blue area is the pressure: the distance between the hydraulic grade line and the pipe. If the line drops below the pipe, the water doesn't arrive. Slide your finger along the profile to read each point, and drag the white dots to change the terrain. Further down you can work out the flow from the population and see the full calculation.</p></div>
 <div class="hy rv">
-<div class="panel ctl"><div><h4>Caudal</h4><div style="font:700 26px var(--fm)"><span id="qv">2.0</span> <small style="font-size:14px;color:var(--mut)">L/s</small></div><input type="range" id="Q" min="0.5" max="6" step="0.1" value="2" aria-label="Caudal en litros por segundo"></div>
-<div><h4>Diámetro del tubo</h4><div class="seg" id="dia" style="--n:5"></div></div>
-<p style="margin:0;font-size:13px;color:var(--mut)">Tubo de PVC, C = 150. Se usa el diámetro nominal para simplificar.</p></div>
-<div class="panel"><svg class="svgc" id="pf" viewBox="0 0 760 330" role="img" aria-label="Perfil del terreno con la línea de energía y la presión"></svg>
+<div class="panel ctl"><div><h4>Flow</h4><div style="font:700 26px var(--fm)"><span id="qv">2.0</span> <small style="font-size:14px;color:var(--mut)">L/s</small></div><input type="range" id="Q" min="0.5" max="6" step="0.1" value="2" aria-label="Flow in liters per second"></div>
+<div><h4>Pipe diameter</h4><div class="seg" id="dia" style="--n:5"></div></div>
+<p style="margin:0;font-size:13px;color:var(--mut)">PVC pipe, C = 150. Nominal diameter is used to keep it simple.</p></div>
+<div class="panel"><svg class="svgc" id="pf" viewBox="0 0 760 330" role="img" aria-label="Ground profile with the hydraulic grade line and the pressure"></svg>
 <div class="kpi" id="kpi"></div><div class="msg" id="msg"></div></div>
 </div>
 <div class="row2 rv">
-<div class="panel"><div class="ph"><h3>Caudal de diseño</h3><small>desde la población</small></div><div id="qd"></div></div>
-<div class="panel"><div class="ph"><h3>Paso a paso</h3><small>el cálculo con tus datos</small></div><div id="pap"></div></div>
+<div class="panel"><div class="ph"><h3>Design flow</h3><small>from the population</small></div><div id="qd"></div></div>
+<div class="panel"><div class="ph"><h3>Step by step</h3><small>the calculation with your numbers</small></div><div id="pap"></div></div>
 </div>
-<p class="rv" style="margin:12px 0 0"><span class="tag">Terreno inventado; límites de velocidad y presión referenciales</span></p>
+<p class="rv" style="margin:12px 0 0"><span class="tag">Made-up terrain; velocity and pressure limits are for reference</span></p>
 </div></section>
 <section class="s" id="cmp"><div class="wrap">
-<div class="sh rv"><div><span class="eyb">03 · Comparar</span><h2>¿Qué diámetro conviene?</h2></div><p>Con el caudal elegido, cada diámetro da una pérdida y una velocidad distintas. Toca una fila para probarla en el perfil.</p></div>
+<div class="sh rv"><div><span class="eyb">03 · Compare</span><h2>Which diameter works best?</h2></div><p>With the chosen flow, each diameter gives a different head loss and velocity. Tap a row to try it on the profile.</p></div>
 <div class="grid2 rv">
-<div class="panel"><div class="ph"><h3>Velocidad por diámetro</h3><small>franja verde: 0.6 a 3 m/s</small></div><svg class="svgc" id="vb" viewBox="0 0 400 220" role="img" aria-label="Velocidad por diámetro"></svg></div>
+<div class="panel"><div class="ph"><h3>Velocity by diameter</h3><small>green band: 0.6 to 3 m/s</small></div><svg class="svgc" id="vb" viewBox="0 0 400 220" role="img" aria-label="Velocity by diameter"></svg></div>
 <div class="panel"><table class="cmp" id="ct"></table></div>
 </div>
 </div></section>
-<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">04 · Cómo funciona</span><h2>Del terreno a la presión</h2></div><p>Avanza solo. También puedes tocar un paso o usar las flechas.</p></div>
+<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">04 · How it works</span><h2>From the terrain to the pressure</h2></div><p>It plays on its own. You can also tap a step or use the arrows.</p></div>
 <div class="flowbox rv"><div class="flow" id="flow"></div><div class="panel fdet" id="fdet"></div></div></div></section>
 </main>
-<footer><div class="wrap"><span>HidroPerfil · línea de agua por gravedad</span><span>El terreno es inventado y los límites son referenciales; para un diseño real usa la norma vigente.</span></div></footer>
+<footer><div class="wrap"><span>HidroPerfil · gravity water line</span><span>The terrain is made up and the limits are for reference; for a real design, follow the current standard.</span></div></footer>
