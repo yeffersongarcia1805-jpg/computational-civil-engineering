@@ -8,13 +8,14 @@
 ![Language](https://img.shields.io/badge/UI-English%20%7C%20Espa%C3%B1ol-lightgrey)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Interactive tools that show how civil engineering calculations work: seismic design, gravity water lines and CAD automation.
+Interactive tools that show how civil engineering calculations work: bridges and structures, seismic design, hydraulics and CAD automation. It's a growing collection, with more fields on the way.
 
 I'm a civil engineering student in Arequipa, Peru. These tools started as a way to understand my coursework better: each one takes a problem from class, solves it with an explicit method, and shows every step in a simulation you can play with.
 
 ## Table of contents
 
 - [Projects](#projects)
+- [TrussLab: build a bridge and break it](#trusslab-build-a-bridge-and-break-it)
 - [EspectroLab: seismic design spectrum](#espectrolab-seismic-design-spectrum)
 - [HidroPerfil: gravity water line](#hidroperfil-gravity-water-line)
 - [TrazaCAD: drawings from a script](#trazacad-drawings-from-a-script)
@@ -30,11 +31,28 @@ I'm a civil engineering student in Arequipa, Peru. These tools started as a way 
 
 | Tool | Field | Based on | Demo |
 |---|---|---|---|
+| **TrussLab** | Structures | Stiffness method, AISC 360-22 buckling, AASHTO HL-93 truck | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trusslab/) |
 | **EspectroLab** | Seismic design | Peruvian code E.030 (2018), single-degree-of-freedom dynamics | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/espectrolab/) |
 | **HidroPerfil** | Hydraulics | Hazen-Williams, hydraulic grade line, rural design flow | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/) |
 | **TrazaCAD** | Technical drawing | Parametric drawing with AutoCAD `.scr` scripts | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trazacad/) |
 | **YeffAI** | Applied computing | Splitting work between AI agents with a central review | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/yeffai/) |
 
+
+## TrussLab: build a bridge and break it
+
+![A steel arch over a canyon collapses under an overloaded truck](capturas/trusslab-escena.jpg)
+
+**The problem.** In class we solve a truss joint by joint for one fixed load. It's hard to picture what happens while a truck moves across, or why one bar fails before the others.
+
+**What it does**
+- A scroll film builds an 80 m steel deck arch over a canyon bar by bar, drives the HL-93 design truck across it, and then stops a truck three times heavier (99 t) on the left quarter of the span. The arch bends, an upper rib buckles and the bridge falls into the river.
+- The lab has five bridges: a canyon, a wide river, Arequipa, a US Parker truss and the deck arch. You pick the tube sizes and what crosses: the HL-93 truck, Peru's 48 t truck, a car or a traffic jam.
+- Every bar shows its force while the traffic moves, and the hardest-working bar is explained in plain words and then step by step.
+- Medals reward carrying more trucks with less steel.
+
+**How it works.** The whole structure is solved with the stiffness method, K·u = F, at every truck position. Pulled bars are checked for yielding (Fy·A) and pushed bars for flexural buckling with AISC 360-22, Section E3.
+
+**Scope.** Pin joints, no self-weight of the bars, an assumed deck weight, no dynamic load allowance and no load or resistance factors. The film shows the order of events, not a real collapse simulation. [Source code](src/trusslab.js)
 
 ## EspectroLab: seismic design spectrum
 
@@ -140,6 +158,12 @@ I built these tools with the help of AI assistants. The idea, the engineering cr
 - Newmark, N. M. (1959). A method of computation for structural dynamics. *Journal of the Engineering Mechanics Division, ASCE*, 85(3), 67–94.
 - Chopra, A. K. *Dynamics of Structures: Theory and Applications to Earthquake Engineering*. Pearson.
 - Autodesk. AutoCAD documentation: script files (`.scr`).
+- AASHTO (2024). *LRFD Bridge Design Specifications*, 10th edition. HL-93 design live load.
+- AISC (2022). *ANSI/AISC 360-22 Specification for Structural Steel Buildings*. Sections D2 and E3.
+- Ministerio de Transportes y Comunicaciones (2018). *Manual de Puentes* (R.D. 19-2018-MTC/14), Peru.
+- Ministerio de Transportes y Comunicaciones (2003). *Reglamento Nacional de Vehículos* (D.S. 058-2003-MTC), Art. 37.
+- National Park Service. New River Gorge Bridge (West Virginia), facts about the arch.
+- Hibbeler, R. C. *Structural Analysis*. Pearson.
 
 ## Feedback
 

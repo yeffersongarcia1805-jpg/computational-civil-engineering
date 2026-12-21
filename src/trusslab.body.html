@@ -1,0 +1,38 @@
+<nav class="top"><div class="wrap"><a class="back" href="https://claude.ai/artifact/X4q5CPhSJjsHFxVpbskVWg" target="_blank" rel="noopener">← Projects</a><span class="tn">TrussLab</span>
+<div class="tl" id="tl"><button data-go="film">The story</button><button data-go="lab">Break it</button><button data-go="flu">How it works</button><button data-go="srcs">Sources</button></div></div><i class="prog" id="prog"></i></nav>
+<section class="film" id="film"><div class="stage" id="stage" role="img" aria-label="3D film of a steel deck arch over a canyon: it is assembled piece by piece, carries a design truck, and then an overloaded truck on one side makes an arch rib buckle and the bridge fall"><p class="no3d" id="no3d">The 3D view did not load, but the rest of the page works.</p><div class="hud" id="hud"></div><div class="dots" id="dots"><button data-ch="0" aria-label="How does a steel arch fail?"></button><button data-ch="1" aria-label="A deck arch, built bar by bar"></button><button data-ch="2" aria-label="Pulled or pushed?"></button><button data-ch="3" aria-label="Scroll to drive the truck"></button><button data-ch="4" aria-label="Pushed bars buckle"></button><button data-ch="5" aria-label="How heavy before it breaks?"></button><button data-ch="6" aria-label="It has happened before"></button></div><button class="pause3d" id="pz" type="button">Pause</button></div>
+<div class="chs">
+<div class="ch intro" id="c0" data-i="0"><div class="cc"><p class="kicker">TrussLab · Tool 05 · Structures</p><h1>How does a steel arch fail?</h1><p class="lead">An 80 m arch over a canyon and a 99 t truck waiting to cross. Scroll to build the bridge, load it and break it yourself.</p><span class="cue">Scroll to begin</span></div></div>
+<div class="ch r" id="c1" data-i="1"><div class="cc"><span class="eyb">01 · Assembly</span><h2>A deck arch, built bar by bar</h2><p>Like West Virginia's New River Gorge Bridge, only much smaller: the road rides on top and the arch pushes into the canyon walls. Ours spans 80 m and drops 23 m below the road. First the two arch ribs and the bars that brace them, then the columns, the deck and the bracing between both arches. In all, <b id="kg2"></b> of steel.</p></div></div>
+<div class="ch r" id="c2" data-i="2"><div class="cc"><span class="eyb">02 · Triangles</span><h2>Pulled or pushed?</h2><p>A triangle can't change shape unless a side changes length, so the load travels along the bars as pure pulls and pushes. Under the bridge's own weight, guess each bar:</p><div class="quiz" id="quiz"></div></div></div>
+<div class="ch l" id="c3" data-i="3"><div class="cc"><span class="eyb">03 · The design truck</span><h2>Scroll to drive the truck</h2><p>The HL-93 load from AASHTO LRFD (10th edition, 2024): a 33 t truck plus a lane load. Your scroll moves it. Light runs outward in pulled bars and inward in pushed ones, and an arch is mostly pushed.</p><div class="pick" id="pick"></div></div></div>
+<div class="ch r" id="c4" data-i="4"><div class="cc"><span class="eyb">04 · Inside one bar</span><h2>Pushed bars buckle</h2><p><span id="p4t"></span></p><div class="buck" id="buck"></div></div></div>
+<div class="ch r" id="c5" data-i="5"><div class="cc"><span class="eyb">05 · Overload</span><h2>How heavy before it breaks?</h2><p>Bet first: how many HL-93 loads can this arch carry before a bar fails? Then keep scrolling: a truck three times heavier (99 t) stops on the left quarter. An arch likes an even load. Weight on one side bends it: the loaded side dips, the far side rises, and the top rib over the load takes the extra push.</p><div class="bet" id="bet"></div></div></div>
+<div class="ch w" id="real" data-i="6"><div class="cc"><span class="eyb">06 · Real bridges</span><h2>It has happened before</h2><p>Two well-documented collapses, and what this lab can and can't show about them. Then try five bridges yourself: a canyon, a wide river, Arequipa, a US Parker truss and this arch, with cars, trucks or a traffic jam.</p><div class="cases" id="cases"></div><div class="btns" style="margin-top:14px"><button class="btn pri" data-go="lab">Break a bridge</button><button class="btn ghost" data-go="flu">How it works</button></div></div></div>
+</div></section>
+<main>
+<section class="s" id="res"><div class="wrap"><div class="sh rv"><div><span class="eyb">In short</span><h2>Why TrussLab exists</h2></div><p>The main points in three steps: the problem I had, what the tool does, and what I get out of it.</p></div><div class="sum" id="sum"></div><div class="keys rv" id="keys"></div><div class="stack rv" id="stack"></div></div></section>
+<section class="s" id="lab"><div class="wrap">
+<div class="sh rv"><div><span class="eyb">Your turn</span><h2>Pick a bridge, then send the traffic</h2></div><p>Try to build a bridge that holds the traffic without wasting steel. You don't need to be an engineer: follow the four numbered steps, then press Drive across.</p></div>
+<div class="lab rv">
+<div class="panel ctl" id="ctl"></div>
+<div class="bw" id="bw"><div class="bhead"><div class="leg"><span><i style="background:var(--ten)"></i>stretched (tension)</span><span><i style="background:var(--com)"></i>squeezed (compression)</span><span><i style="background:var(--bad)"></i>failed</span></div><span id="tpos">truck off the bridge</span></div>
+<svg id="br" viewBox="0 0 840 430" role="img" aria-label="Truss bridge over a canyon with a truck; each bar is colored by its force"></svg>
+<div class="ilw"><div class="t" id="ilt"></div><svg id="il" viewBox="0 0 840 170" role="img" aria-label="Chart of the force in the selected bar as the truck crosses"></svg><p class="ilcap">The white line is the force in the chosen bar while the traffic moves across. Above zero the bar is stretched, below zero it is squeezed. If the line reaches a dashed line, the bar breaks. Tap any bar on the bridge to see its line.</p></div>
+<div class="res" id="msg" aria-live="polite"></div><div class="btns toctl"><button class="btn sm" id="toctl" type="button">↑ Change the bridge or the traffic</button></div></div>
+</div>
+<h3 class="labh rv">How your bridge did</h3>
+<div class="kpis rv" id="kpis"></div>
+<h3 class="labh rv">Challenges<small>Medals use the HL-93 truck: carry more trucks with less steel.</small></h3>
+<div class="chal rv" id="chal"></div>
+<h3 class="labh rv">Why that bar<small>The card on the left explains the chosen bar in plain words. The right one shows the full calculation, for engineers.</small></h3>
+<div class="why rv">
+<div class="panel wcard" id="wc"></div>
+<div class="panel"><div class="ph"><h3>The full calculation</h3><small id="sstep">the selected bar, at its worst moment</small></div><div id="pap"></div></div>
+</div>
+</div></section>
+<section class="s" id="flu"><div class="wrap"><div class="sh rv"><div><span class="eyb">04 · How it works</span><h2>From a truck to a broken bar</h2></div><p>It plays on its own. You can also tap a step or use the arrows.</p></div>
+<div class="flowbox rv"><div class="flow" id="flow"></div><div class="panel fdet" id="fdet"></div></div></div></section>
+<section class="s" id="srcs"><div class="wrap"><div class="sh rv"><div><span class="eyb">Sources</span><h2>Where the numbers come from</h2></div><p>Every formula and fact on this page comes from one of these.</p></div><ul class="slist rv" id="slist"></ul></div></section>
+</main>
+<footer><div class="wrap"><span>TrussLab · steel truss bridge lab</span><span>A learning tool with nominal strengths and no safety factors. For a real design, follow AASHTO LRFD, the MTC bridge manual and E.090.</span></div></footer>
