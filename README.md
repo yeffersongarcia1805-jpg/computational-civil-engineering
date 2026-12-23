@@ -15,6 +15,7 @@ I'm a civil engineering student in Arequipa, Peru. These tools started as a way 
 ## Table of contents
 
 - [Projects](#projects)
+- [BocatomaLab: send the flood](#bocatomalab-send-the-flood)
 - [TrussLab: build a bridge and break it](#trusslab-build-a-bridge-and-break-it)
 - [EspectroLab: seismic design spectrum](#espectrolab-seismic-design-spectrum)
 - [HidroPerfil: gravity water line](#hidroperfil-gravity-water-line)
@@ -31,12 +32,30 @@ I'm a civil engineering student in Arequipa, Peru. These tools started as a way 
 
 | Tool | Field | Based on | Demo |
 |---|---|---|---|
+| **BocatomaLab** | Hydraulics | Weir flow, hydraulic jump (USBR EM-25), scour (IS 6966), water demand from Peru's IS.010 (2025) and RM 192-2018 | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/bocatomalab/) |
 | **TrussLab** | Structures | Stiffness method, AISC 360-22 buckling, AASHTO HL-93 truck | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trusslab/) |
 | **EspectroLab** | Seismic design | Peruvian code E.030 (2018), single-degree-of-freedom dynamics | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/espectrolab/) |
 | **HidroPerfil** | Hydraulics | Hazen-Williams, hydraulic grade line, rural design flow | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/hidroperfil/) |
 | **TrazaCAD** | Technical drawing | Parametric drawing with AutoCAD `.scr` scripts | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/trazacad/) |
 | **YeffAI** | Applied computing | Splitting work between AI agents with a central review | [open](https://yeffersongarcia1805-jpg.github.io/computational-civil-engineering/yeffai/) |
 
+
+## BocatomaLab: send the flood
+
+![A flood has broken a river intake, and the water no longer reaches the farms, the treatment plant and the city](capturas/bocatomalab-escena.jpg)
+
+**The problem.** In hydraulics class we size a weir, a stilling basin and a cutoff wall one formula at a time. It's hard to see how they work together while the river rises, and even harder to see who is left without water downstream when one of them fails.
+
+**What it does**
+- A scroll film builds a river intake on a 40 m Andean river, then raises the river from 3 m³/s to 323 m³/s, the size of the flood that hit the Cantería intake in Puno in 2018. The hydraulic jump slides off the stilling basin, the scour hole passes the cutoff wall and the apron breaks.
+- The film then follows the water from the river to the farms, the treatment plant, the city reservoir and a tap, and shows what each of them loses when the intake stops.
+- An animated diagram shows how the canal's 2.5 m³/s are split and how long the city reservoir lasts.
+- In the lab you pick the flood and the river bed, then the weir height, the stilling basin and the cutoff wall. You send the flood and see where the jump lands, how deep the scour goes and how much concrete you used. Medals reward surviving a bigger flood.
+- Three real cases: Cantería (Puno, 2018), Arequipa (March 2024) and Lima (March 2017).
+
+**How it works.** Weir flow Q = 2.1·L·H^1.5, the supercritical depth from the energy balance, conjugate depths and jump length from USBR EM-25, scour with Lacey's method from IS 6966 (Part 1) and with Veronese's formula for the falling jet. The number of people served is the flow divided by the water per person: 155 L a day for a temperate city (IS.010, changed in 2025) and 80 L for a rural village in the sierra (RM 192-2018). The city reservoir follows OS.030.
+
+**Scope.** A learning model per metre of river width, with steady flow at each moment. It does not check the uplift under the floor, and scour formulas can disagree by a factor of two, so a real design checks several of them. The intake is simplified and is not a model of Cantería. [Source code](src/bocatomalab.js)
 
 ## TrussLab: build a bridge and break it
 
@@ -158,6 +177,13 @@ I built these tools with the help of AI assistants. The idea, the engineering cr
 - Newmark, N. M. (1959). A method of computation for structural dynamics. *Journal of the Engineering Mechanics Division, ASCE*, 85(3), 67–94.
 - Chopra, A. K. *Dynamics of Structures: Theory and Applications to Earthquake Engineering*. Pearson.
 - Autodesk. AutoCAD documentation: script files (`.scr`).
+- Ministerio de Vivienda, Construcción y Saneamiento (2025). *Norma IS.010 Instalaciones Sanitarias para Edificaciones*, as changed by R.M. N.° 0107-2025-VIVIENDA. Reglamento Nacional de Edificaciones, Peru.
+- Ministerio de Vivienda, Construcción y Saneamiento. *Norma OS.030 Almacenamiento de agua para consumo humano*. Reglamento Nacional de Edificaciones, Peru.
+- Peterka, A. J. (1984 printing). *Hydraulic Design of Stilling Basins and Energy Dissipators*. USBR Engineering Monograph 25.
+- Bureau of Indian Standards (1989). *IS 6966 (Part 1): Hydraulic Design of Barrages and Weirs*.
+- Pagliara, S. and Hager, W. H. Plunge pool scour formulae (Veronese, 1937). University of Pisa.
+- Chow, V. T. *Open-Channel Hydraulics*. McGraw-Hill.
+- Jimenez, Mamani and Alfaro-Alejo (2018). Evaluación de las causas del colapso de la bocatoma Cantería – Puno. IX CICES. DOI 10.5281/zenodo.2538839.
 - AASHTO (2024). *LRFD Bridge Design Specifications*, 10th edition. HL-93 design live load.
 - AISC (2022). *ANSI/AISC 360-22 Specification for Structural Steel Buildings*. Sections D2 and E3.
 - Ministerio de Transportes y Comunicaciones (2018). *Manual de Puentes* (R.D. 19-2018-MTC/14), Peru.

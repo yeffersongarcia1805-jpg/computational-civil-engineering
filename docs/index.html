@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Computational Civil Engineering</title>
-<meta name="claude:search" content="Academic portfolio of computational civil engineering: TrussLab (a steel arch bridge that you build, load and break), EspectroLab (earthquake in a 3D city and the Peruvian E.030 spectrum), HidroPerfil (gravity water line to a village), YeffAI (hub that splits work between AI agents) and TrazaCAD (AutoCAD drawings from a script). A 3D brain at the top stands for Claude sending work to four computers.">
+<meta name="claude:search" content="Academic portfolio of computational civil engineering: BocatomaLab (a river intake that a flood breaks, and who runs out of water downstream), TrussLab (a steel arch bridge that you build, load and break), EspectroLab (earthquake in a 3D city and the Peruvian E.030 spectrum), HidroPerfil (gravity water line to a village), YeffAI (hub that splits work between AI agents) and TrazaCAD (AutoCAD drawings from a script). A 3D brain at the top stands for Claude sending work to four computers.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f1f0ec,#121417);--ink:light-dark(#191b1e,#ecebe7);--mut:light-dark(#5d6166,#a3a7ad);--panel:light-dark(#fff,#1c1f23);--line:light-dark(#d6d4ce,#33373d);--acc:#e4572e;--deep:#0d0f12}
@@ -99,37 +99,44 @@ footer{padding:20px 0 40px;color:var(--mut);font-size:13px}
 <main><section class="show"><div class="wrap">
 <div class="sh"><h2>Projects</h2><p>Each tool explains its theory, has an interactive lab and shows the calculation step by step.</p></div>
 <div class="plist">
+<article class="proj" style="--c:#0ea5a0">
+<a class="pic" href="bocatomalab/"><img src="bocatomalab.jpg" alt="BocatomaLab 3D scene: a river pours over the weir of an intake" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">01 / 06</span><span class="k">Hydraulics · River intakes and floods</span><h3>BocatomaLab</h3><p>A river intake is built across an Andean river, and then a flood breaks it. The film follows the water to the farms and the city to show who runs out of water. In the lab you design the intake and send your own flood.</p></div>
+<div class="pr"><ul class="facts"><li>Hydraulic jump from USBR EM-25 and scour depth from IS 6966</li><li>Water per person from Peru's IS.010 (2025) and rural RM 192-2018</li><li>Real cases: the Cantería intake in Puno (2018), Arequipa (2024) and Lima (2017)</li></ul>
+<div class="chips"><span>three.js</span><span>USBR EM-25</span><span>IS.010 2025</span></div>
+<a class="more" href="bocatomalab/">Open the full page →</a></div></div>
+</article>
 <article class="proj" style="--c:#ff7a1a">
 <a class="pic" href="trusslab/"><img src="trusslab.jpg" alt="TrussLab 3D scene: a steel arch bridge over a canyon" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">01 / 05</span><span class="k">Structures · Bridges and trusses</span><h3>TrussLab</h3><p>A steel arch over a canyon is built bar by bar, carries a design truck and then fails under a truck three times heavier. In the lab you pick one of five bridges, size its steel tubes and send the traffic.</p></div>
+<div class="pt"><div class="pl"><span class="num">02 / 06</span><span class="k">Structures · Bridges and trusses</span><h3>TrussLab</h3><p>A steel arch over a canyon is built bar by bar, carries a design truck and then fails under a truck three times heavier. In the lab you pick one of five bridges, size its steel tubes and send the traffic.</p></div>
 <div class="pr"><ul class="facts"><li>Stiffness method solved at every truck position</li><li>Yielding and buckling checks from AISC 360-22</li><li>HL-93 design truck (AASHTO LRFD) and Peru's 48 t truck</li></ul>
 <div class="chips"><span>three.js</span><span>AASHTO HL-93</span><span>AISC 360-22</span></div>
 <a class="more" href="trusslab/">Open the full page →</a></div></div>
 </article>
 <article class="proj" style="--c:#e4572e">
 <a class="pic" href="espectrolab/"><img src="espectrolab.jpg" alt="EspectroLab 3D scene" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">02 / 05</span><span class="k">Seismic design · Peruvian code E.030</span><h3>EspectroLab</h3><p>An earthquake reaches a 3D city and each building responds according to its period. As the ground shakes, the response spectrum builds up and is compared with the design spectrum of the Peruvian code.</p></div>
+<div class="pt"><div class="pl"><span class="num">03 / 06</span><span class="k">Seismic design · Peruvian code E.030</span><h3>EspectroLab</h3><p>An earthquake reaches a 3D city and each building responds according to its period. As the ground shakes, the response spectrum builds up and is compared with the design spectrum of the Peruvian code.</p></div>
 <div class="pr"><ul class="facts"><li>P and S waves travel from a near or far epicenter</li><li>Damage grows with the shaking: hairline cracks, cracks and collapse</li><li>Your building: period, spectrum and force per floor, step by step</li></ul>
 <div class="chips"><span>three.js</span><span>E.030 2018</span></div>
 <a class="more" href="espectrolab/">Open the full page →</a></div></div>
 </article>
 <article class="proj" style="--c:#0284c7">
 <a class="pic" href="hidroperfil/"><img src="hidroperfil.jpg" alt="HidroPerfil 3D scene" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">03 / 05</span><span class="k">Hydraulics · Water for a village</span><h3>HidroPerfil</h3><p>Follow the water from a hillside spring intake to the reservoir and the village network. It works out the pressure and velocity at every point of a gravity line.</p></div>
+<div class="pt"><div class="pl"><span class="num">04 / 06</span><span class="k">Hydraulics · Water for a village</span><h3>HidroPerfil</h3><p>Follow the water from a hillside spring intake to the reservoir and the village network. It works out the pressure and velocity at every point of a gravity line.</p></div>
 <div class="pr"><ul class="facts"><li>Intake, pipeline, reservoir and network in 3D</li><li>Hazen-Williams losses and the hydraulic grade line</li><li>Design flow from the population, and a terrain you can drag</li></ul>
 <div class="chips"><span>three.js</span><span>Hazen-Williams</span></div>
 <a class="more" href="hidroperfil/">Open the full page →</a></div></div>
 </article>
 <article class="proj" style="--c:#22d3ee">
 <a class="pic" href="yeffai/"><img src="yeffai.jpg" alt="YeffAI 3D scene" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">04 / 05</span><span class="k">Artificial intelligence · A team of AI agents</span><h3>YeffAI</h3><p>A hub that brings several AI agents together. Claude plans and splits the work, and each agent does the part it does best.</p></div>
+<div class="pt"><div class="pl"><span class="num">05 / 06</span><span class="k">Artificial intelligence · A team of AI agents</span><h3>YeffAI</h3><p>A hub that brings several AI agents together. Claude plans and splits the work, and each agent does the part it does best.</p></div>
 <div class="pr"><ul class="facts"><li>Assigns each task by the quota each agent has left</li><li>Telegram bot, browser extension and MCP server</li><li>211 automated tests passing</li></ul>
 <div class="chips"><span>Python</span><span>Local</span><span class="p">Code stays private until its security review is done</span></div>
 <a class="more" href="yeffai/">Open the full page →</a></div></div>
 </article>
 <article class="proj" style="--c:#3b82f6">
 <a class="pic" href="trazacad/"><img src="trazacad.jpg" alt="TrazaCAD 3D scene" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">05 / 05</span><span class="k">Technical drawing · AutoCAD</span><h3>TrazaCAD</h3><p>Builds a floor plan with grid lines, columns, beams and dimensions from a few measurements. It writes the script that AutoCAD draws on its own.</p></div>
+<div class="pt"><div class="pl"><span class="num">06 / 06</span><span class="k">Technical drawing · AutoCAD</span><h3>TrazaCAD</h3><p>Builds a floor plan with grid lines, columns, beams and dimensions from a few measurements. It writes the script that AutoCAD draws on its own.</p></div>
 <div class="pr"><ul class="facts"><li>Tap the grid and see the command</li><li>A .scr script ready for AutoCAD</li><li>Grid lines, columns, beams and dimensions on layers</li></ul>
 <div class="chips"><span>AutoCAD</span><span>.scr script</span></div>
 <a class="more" href="trazacad/">Open the full page →</a></div></div>
@@ -156,37 +163,44 @@ footer{padding:20px 0 40px;color:var(--mut);font-size:13px}
 <main><section class="show"><div class="wrap">
 <div class="sh"><h2>Proyectos</h2><p>Cada herramienta tiene su fundamento, su laboratorio interactivo y el cálculo paso a paso.</p></div>
 <div class="plist">
+<article class="proj" style="--c:#0ea5a0">
+<a class="pic" href="bocatomalab/"><img src="bocatomalab.jpg" alt="Escena 3D de BocatomaLab: un río cae sobre el barraje de una bocatoma" loading="lazy" width="1160" height="560"></a>
+<div class="pt"><div class="pl"><span class="num">01 / 06</span><span class="k">Hidráulica · Bocatomas y avenidas</span><h3>BocatomaLab</h3><p>Una bocatoma se construye en un río andino y luego una avenida la rompe. La película sigue el agua hasta los cultivos y la ciudad para mostrar quién se queda sin agua. En el laboratorio diseñas la bocatoma y mandas tu propia avenida.</p></div>
+<div class="pr"><ul class="facts"><li>Resalto hidráulico según USBR EM-25 y socavación según IS 6966</li><li>Dotación por persona según IS.010 (2025) y la RM 192-2018 rural</li><li>Casos reales: bocatoma Cantería en Puno (2018), Arequipa (2024) y Lima (2017)</li></ul>
+<div class="chips"><span>three.js</span><span>USBR EM-25</span><span>IS.010 2025</span></div>
+<a class="more" href="bocatomalab/">Ver la página completa →</a></div></div>
+</article>
 <article class="proj" style="--c:#ff7a1a">
 <a class="pic" href="trusslab/"><img src="trusslab.jpg" alt="Escena 3D de TrussLab: un puente de arco de acero sobre un cañón" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">01 / 05</span><span class="k">Estructuras · Puentes y armaduras</span><h3>TrussLab</h3><p>Un arco de acero sobre un cañón se arma barra por barra, soporta un camión de diseño y luego falla con un camión tres veces más pesado. En el laboratorio eliges uno de cinco puentes, el tamaño de sus tubos de acero y mandas el tránsito.</p></div>
+<div class="pt"><div class="pl"><span class="num">02 / 06</span><span class="k">Estructuras · Puentes y armaduras</span><h3>TrussLab</h3><p>Un arco de acero sobre un cañón se arma barra por barra, soporta un camión de diseño y luego falla con un camión tres veces más pesado. En el laboratorio eliges uno de cinco puentes, el tamaño de sus tubos de acero y mandas el tránsito.</p></div>
 <div class="pr"><ul class="facts"><li>Método de rigidez resuelto en cada posición del camión</li><li>Revisión de fluencia y pandeo según AISC 360-22</li><li>Camión de diseño HL-93 (AASHTO LRFD) y camión de 48 t del Perú</li></ul>
 <div class="chips"><span>three.js</span><span>AASHTO HL-93</span><span>AISC 360-22</span></div>
 <a class="more" href="trusslab/">Ver la página completa →</a></div></div>
 </article>
 <article class="proj" style="--c:#e4572e">
 <a class="pic" href="espectrolab/"><img src="espectrolab.jpg" alt="Escena 3D de EspectroLab" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">02 / 05</span><span class="k">Ingeniería sísmica · Norma E.030</span><h3>EspectroLab</h3><p>Un sismo llega a una ciudad en 3D y cada edificio responde según su periodo. Mientras tiembla, se arma el espectro de respuesta y se compara con el de diseño de la norma peruana.</p></div>
+<div class="pt"><div class="pl"><span class="num">03 / 06</span><span class="k">Ingeniería sísmica · Norma E.030</span><h3>EspectroLab</h3><p>Un sismo llega a una ciudad en 3D y cada edificio responde según su periodo. Mientras tiembla, se arma el espectro de respuesta y se compara con el de diseño de la norma peruana.</p></div>
 <div class="pr"><ul class="facts"><li>Ondas P y S que viajan desde el epicentro, cerca o lejos</li><li>Daño real según la intensidad: fisuras, grietas y derrumbes</li><li>Tu edificio: periodo, espectro y fuerza por piso, paso a paso</li></ul>
 <div class="chips"><span>three.js</span><span>E.030 2018</span></div>
 <a class="more" href="espectrolab/">Ver la página completa →</a></div></div>
 </article>
 <article class="proj" style="--c:#0284c7">
 <a class="pic" href="hidroperfil/"><img src="hidroperfil.jpg" alt="Escena 3D de HidroPerfil" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">03 / 05</span><span class="k">Hidráulica · Agua para un pueblo</span><h3>HidroPerfil</h3><p>Sigue el agua desde una captación en la ladera hasta el reservorio y la red del pueblo. Calcula la presión y la velocidad en cada punto de la línea por gravedad.</p></div>
+<div class="pt"><div class="pl"><span class="num">04 / 06</span><span class="k">Hidráulica · Agua para un pueblo</span><h3>HidroPerfil</h3><p>Sigue el agua desde una captación en la ladera hasta el reservorio y la red del pueblo. Calcula la presión y la velocidad en cada punto de la línea por gravedad.</p></div>
 <div class="pr"><ul class="facts"><li>Captación, línea de conducción, reservorio y red en 3D</li><li>Pérdidas con Hazen-Williams y línea piezométrica</li><li>Caudal de diseño desde la población y terreno que se arrastra</li></ul>
 <div class="chips"><span>three.js</span><span>Hazen-Williams</span></div>
 <a class="more" href="hidroperfil/">Ver la página completa →</a></div></div>
 </article>
 <article class="proj" style="--c:#22d3ee">
 <a class="pic" href="yeffai/"><img src="yeffai.jpg" alt="Escena 3D de YeffAI" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">04 / 05</span><span class="k">Inteligencia artificial · Equipo de IA</span><h3>YeffAI</h3><p>Un centro que reúne varias IA en un solo lugar. Claude piensa y reparte el trabajo, y cada IA hace la parte que mejor sabe hacer.</p></div>
+<div class="pt"><div class="pl"><span class="num">05 / 06</span><span class="k">Inteligencia artificial · Equipo de IA</span><h3>YeffAI</h3><p>Un centro que reúne varias IA en un solo lugar. Claude piensa y reparte el trabajo, y cada IA hace la parte que mejor sabe hacer.</p></div>
 <div class="pr"><ul class="facts"><li>Reparte cada tarea según la cuota de cada IA</li><li>Bot de Telegram, extensión y servidor MCP</li><li>211 pruebas automáticas pasadas</li></ul>
 <div class="chips"><span>Python</span><span>Local</span><span class="p">Código privado hasta cerrar la revisión de seguridad</span></div>
 <a class="more" href="yeffai/">Ver la página completa →</a></div></div>
 </article>
 <article class="proj" style="--c:#3b82f6">
 <a class="pic" href="trazacad/"><img src="trazacad.jpg" alt="Escena 3D de TrazaCAD" loading="lazy" width="1160" height="560"></a>
-<div class="pt"><div class="pl"><span class="num">05 / 05</span><span class="k">Dibujo técnico · AutoCAD</span><h3>TrazaCAD</h3><p>Arma un plano con ejes, columnas, vigas y cotas a partir de unas pocas medidas. Genera el script que AutoCAD dibuja por su cuenta.</p></div>
+<div class="pt"><div class="pl"><span class="num">06 / 06</span><span class="k">Dibujo técnico · AutoCAD</span><h3>TrazaCAD</h3><p>Arma un plano con ejes, columnas, vigas y cotas a partir de unas pocas medidas. Genera el script que AutoCAD dibuja por su cuenta.</p></div>
 <div class="pr"><ul class="facts"><li>Grilla que se toca y muestra el comando</li><li>Script .scr listo para AutoCAD</li><li>Ejes, columnas, vigas y cotas en capas</li></ul>
 <div class="chips"><span>AutoCAD</span><span>Script .scr</span></div>
 <a class="more" href="trazacad/">Ver la página completa →</a></div></div>
